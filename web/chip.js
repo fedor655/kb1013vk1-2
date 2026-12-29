@@ -79,13 +79,13 @@ function chipWorker() {
   }
   function quarters(n) { while (n-- > 0) { if (check && check.state !== "bad") { if (c.x.step_quarter() === 0) check.cycle(rows[0], rows[1]); } else c.quarter(); } if (c.val.buffer !== c.x.memory.buffer) c.views(); }
   function watch() { check = checking && rom ? new Check(c, rom) : null; }
-  // the buttons stand in line and every state of them lasts long enough for the program to notice it (a press 700 cycles = 0.04 s, a pause between presses 250), counted in cycles of the chip:
-  // however late the messages of a busy computer arrive, no press is lost.  If somebody hammers faster than that, the oldest presses in the line are left out
-  let line = [], keyAt = 0, keyMin = 0, early = [];
+  // the buttons stand in line and every state of them lasts long enough for the program to notice it (a press 700 cycles = 0.04 s, a pause between presses 250, before the same button once more 640),
+  // counted in cycles of the chip: however late the messages of a busy computer arrive, no press is lost.  If somebody hammers faster than that, the oldest presses in the line are left out
+  let line = [], keyAt = 0, keyMin = 0, was = [0, 0], early = [];
   function keys() {
     while (line.length) {
-      const at = c.x.cycles(); if (at >= keyAt && at - keyAt < keyMin) return; while (line.length > 3) line.shift(); const [r3, r4] = line.shift(); if (r3 === rows[0] && r4 === rows[1]) continue;
-      rows = [r3, r4]; c.x.rows(r3, r4); keyAt = at; keyMin = r4 ? 1000 : r3 ? 700 : 250;
+      while (line.length > 3) line.shift(); const at = c.x.cycles(), [r3, r4] = line[0], twice = !rows[0] && !rows[1] && r3 === was[0] && r4 === was[1]; if (at >= keyAt && at - keyAt < (twice ? 640 : keyMin)) return;
+      line.shift(); if (r3 === rows[0] && r4 === rows[1]) continue; was = rows; rows = [r3, r4]; c.x.rows(r3, r4); keyAt = at; keyMin = r4 ? 1000 : r3 ? 700 : 250;
     }
   }
   function post(force) {

@@ -1,62 +1,94 @@
-# The simulator core: the same chip, 2.4 times as fast
+# Ускорение ядра модели в 2,4 раза
 
-Files: `core.wasm`, `src/core.rs` (the new core), `same.js` (proof that nothing changed), `speed.js` (the timing), `frozen/` (what the two scripts read: driver, netlists and exam tools as they were on 29 December, so that the proof can be repeated), `lab/`, `work/` (drafts and tools, not needed).
+Ядро ключевой модели переработано. Новое ядро рассчитывает ту же схему в 2,4 раза быстрее прежнего. Во всех сравнениях уровни цепей в каждый момент совпали с результатами прежнего ядра.
 
-## Result
+| Файл | Содержание |
+|---|---|
+| `core.wasm`, `src/core.rs` | новое ядро |
+| `same.js` | сравнение результатов нового и прежнего ядра |
+| `speed.js` | измерение скорости |
+| `frozen/` | файлы, которые читают обе программы: управляющая программа, схемы и испытания в состоянии на 29 декабря, чтобы сравнение можно было повторить |
+| `lab/`, `work/` | черновики и вспомогательные программы, для работы не нужны |
 
-`node speed.js 10` on 29 December, 10 rounds of 2000 cycles after 20 000 cycles, microseconds of the processor per cycle (the real chip: 61.0), other programs were running on the computer:
+В открытом репозитории новое ядро находится в `web/core/core.rs` и `web/core.wasm`. Папки `frozen/`, `lab/`, `work/` и журнал `proof.txt` не опубликованы, поэтому `same.js` и `speed.js` в нём не запускаются.
 
-| | best | median | worst | faster, median of the rounds | memory | looks at islands per cycle |
+## Результат
+
+Измерение командой `node speed.js 10` выполнено 29 декабря: 10 серий по 2000 тактов после 20 000 начальных тактов. Указано процессорное время на один такт в микросекундах. Такт настоящей микросхемы длится 61,0 мкс. Одновременно на компьютере работали другие программы.
+
+| Ядро | Лучшее, мкс | Медиана, мкс | Худшее, мкс | Ускорение, медиана по сериям | Память, МБ | Обращений к группам цепей за такт |
 |---|---|---|---|---|---|---|
-| old core | 47.0 | 55.0 | 156.5 | 1.00 | 43.5 MB | 1203.9 |
-| new core | 23.0 | 23.5 | 31.5 | 2.39 | 5.9 MB | 291.5 |
+| прежнее | 47,0 | 55,0 | 156,5 | 1,00 | 43,5 | 1203,9 |
+| новое | 23,0 | 23,5 | 31,5 | 2,39 | 5,9 | 291,5 |
 
-The goal of twice as fast is reached. Three times as fast is not reached in the median; in bad minutes of the computer (little cache left) the new core is up to five times as fast.
+Группа — это цепи, соединённые между собой каналами транзисторов. Группы влияют друг на друга только через затворы.
 
-Work per cycle without the noise of the computer (operations and jumps of the machine code, counted by instrumenting the wasm, 1000 cycles of the game):
+Поставленная цель, двукратное ускорение, достигнута. Трёхкратное ускорение по медиане не достигнуто. При высокой загрузке компьютера, когда новому ядру доступна малая часть кэш-памяти, оно быстрее прежнего до пяти раз.
 
-| | old | new |
+Объём работы на один такт не зависит от загрузки компьютера. Он определён подсчётом операций и переходов машинного кода на 1000 тактах игры:
+
+| Показатель | Прежнее ядро | Новое ядро |
 |---|---|---|
-| wasm operations | 350 100 | 185 100 |
-| badly predicted jumps (model) | 3 360 | 1 950 |
-| questions to islands (`asked`) | 1 200 | 290 |
-| large tables | up to 45 MB | none |
+| операции wasm | 350 100 | 185 100 |
+| неверно предсказанные переходы (по модели) | 3 360 | 1 950 |
+| запросы к группам (`asked`) | 1 200 | 290 |
+| большие таблицы | до 45 МБ | нет |
 
-Costs of the change: `core.wasm` has 114 KB instead of 28 KB. Cutting the chip into islands (once, at the first `settle`) takes about 41 ms instead of 10 ms. Breaking a transistor of the program memory takes about 3.4 ms instead of 0.04 ms, anywhere else 0.02 ms as before (up to 7 ms in the RAM).
+Ускорение увеличило другие затраты:
 
-## What was changed
+| Показатель | Прежнее ядро | Новое ядро |
+|---|---|---|
+| размер `core.wasm` | 28 КБ | 114 КБ |
+| разделение схемы на группы (один раз, при первом вызове `settle`) | 10 мс | около 41 мс |
+| удаление транзистора памяти программ | 0,04 мс | около 3,4 мс |
+| удаление другого транзистора | 0,02 мс | 0,02 мс, в памяти данных до 7 мс |
 
-1. **Questions that cannot matter are not asked.** If nothing in an island is on its way and nothing fights there, a transistor that stops conducting changes nothing, and one that starts to conduct changes something only if its two ends are going to different levels. Two bytes tell that. Of 791 useless questions per cycle 785 are not asked any more; not one useful question was lost (checked over 36 000 quarters by asking all of them anyway).
-2. **Inverters are carried out directly** (234 of 435 changes per cycle are outputs of inverters).
-3. **Tables only for small islands** (up to 12 bits, a direct table of at most 4096 answers each, filled in when a question comes up).
-4. **Larger islands are worked out anew every time, all nets at once.** The nets are numbered along the chains of transistors; the levels of the two supplies run along all chains together by one addition (the carry) and a few shifts; links beside the chains are stars. About 370 operations for an island of up to 64 nets, 2 000 to 3 000 for the program memory with 257 nets. Fights: elimination that touches only what is not zero, the last 1024 fights are remembered.
-5. **The 63 word lines of the program memory travel as one change with a mask** (126 of 435 changes per cycle).
-6. **The order inside a moment** (the first of two simultaneous changes wins) no longer comes from the order of the questions: every change gets a rank when it sets out and takes its place in the list of its moment by that rank. So islands can be looked at in any order, or not at all.
-7. Hard cases go the old way: fights that end within 1e-7 of the middle, charges that are equal to about 1e-4, islands in which somebody forces a wire from outside. The old walk through the island (`compute`) is still there and is the reference.
+## Изменения
 
-`asked()` now counts the looks at islands (without the outputs of inverters), `computed()` the full walks (new questions of small islands, hard cases, forced islands). `max_bits()` is still there and does nothing: there are no growing tables left. `vals()` must be called before the array of `toggles()` is read, as before.
+1. **Исключены запросы, которые не влияют на результат.** Пусть в группе нет ожидающих изменений и конфликтов уровней. Тогда закрытие транзистора ничего не меняет, а открытие меняет состояние только при разных будущих уровнях на его концах. Для проверки достаточно двух байтов. Из 791 бесполезного запроса за такт исключено 785. Ни один полезный запрос не потерян: на 36 000 четвертях такта исключённые запросы были выполнены для проверки.
+2. **Инверторы рассчитываются напрямую.** Их выходы составляют 234 из 435 изменений за такт.
+3. **Таблицы сохранены только для малых групп.** Группа имеет не более 12 бит состояния, её таблица прямой адресации — не более 4096 ответов. Ответ записывается при первом запросе.
+4. **Крупные группы каждый раз рассчитываются заново, все цепи одновременно.** Цепи пронумерованы вдоль последовательных транзисторов. Уровни двух шин питания распространяются по всем последовательностям одним сложением (за счёт переноса) и несколькими сдвигами. Соединения в стороне от последовательностей представлены в виде звезды. Группа до 64 цепей требует около 370 операций, память программ с 257 цепями — от 2 000 до 3 000. Конфликты уровней решаются исключением переменных только по ненулевым элементам, последние 1024 конфликта запоминаются.
+5. **63 строки памяти программ изменяются одним событием с маской.** На них приходится 126 из 435 изменений за такт.
+6. **Порядок одновременных событий не зависит от порядка запросов.** Из двух одновременных изменений действует первое. Каждое изменение при возникновении получает номер и занимает место в списке своего момента по этому номеру. Поэтому группы можно рассматривать в любом порядке или не рассматривать.
+7. **Сложные случаи рассчитываются прежним способом.** К ним относятся конфликты, результат которых отличается от середины менее чем на 1e-7, заряды, равные с точностью около 1e-4, и группы, уровень цепи в которых задан извне. Прежний обход группы (`compute`) сохранён и служит образцом.
 
-A program with more than 7000 ones in its masks used to write over the memory of the old core (`arr(nt + 7000)`); the new one counts the cells first. `withProgram()` of `chip.js` can make such programs.
+Изменилось значение счётчиков. `asked()` теперь считает обращения к группам без выходов инверторов. `computed()` считает полные обходы: новые запросы малых групп, сложные случаи, группы с заданным извне уровнем. `max_bits()` сохранена, но не действует, так как растущих таблиц больше нет. `vals()`, как и прежде, требуется вызвать до чтения массива `toggles()`.
 
-## What was checked
+В прежнем ядре программа, содержащая более 7000 единиц, вызывала запись за пределы отведённой памяти (`arr(nt + 7000)`). Новое ядро сначала подсчитывает ячейки. Такие программы может создать `withProgram()` из `chip.js`.
 
-`same.js` runs the old and the new core side by side and compares the values of all 4 444 wires, the counters of all toggles, the segments and the sound. All runs ended with "the same" (`proof.txt`):
+## Проверка
 
-- a: 60 276 cycles of the game, compared after every quarter of a cycle; g: five netlists; b 2, 3, 4: 100 000, 100 000 and 60 000 cycles with buttons;
-- c: random programs 601 to 606, also through the pads; d: 64 large, 64 arbitrary and 64 parts of transistors cut out and mended while running; e: 20 starts with random levels; f: forced wires.
+Программа `same.js` запускает прежнее и новое ядро одновременно. Она сравнивает уровни всех 4 444 цепей, счётчики переключений, сегменты индикатора и звук. Все прогоны завершились без расхождений (`proof.txt`):
 
-Then the open repository with the new core: 138 random programs (259 460 commands), 827 853 commands of the factory's game and 270 978 of its hidden game with all registers compared at every command, the read-out of the program memory, the divider, 260 sleeps, the parts at the pads: no difference. The binary is reproduced bit for bit from `core.rs` by rustc 1.96.1.
+| Прогон | Содержание |
+|---|---|
+| a | 60 276 тактов игры, сравнение после каждой четверти такта |
+| b 2, 3, 4 | 100 000, 100 000 и 60 000 тактов с нажатиями кнопок |
+| c | случайные программы 601–606, в том числе с подачей через площадки |
+| d | удаление и восстановление транзисторов во время работы: 64 из крупных групп, 64 произвольных и 64 вне памяти программ |
+| e | 20 включений при случайных уровнях |
+| f | цепи, уровень которых задан извне |
+| g | пять вариантов схемы |
 
-## Tried and thrown away
+Затем новое ядро проверено на открытой версии репозитория:
 
-- Remembering whole questions of the medium islands: 16 / 64 / 256 / 1024 places per island give 19 / 38 / 66 / 85 % hits. Too few hits for the memory they need.
-- Remembering the surroundings of a change instead of the whole island: 21 to 42 % hits.
-- Remembering questions of the program memory: 256 to 4096 places give 34 to 90 % hits.
-- Working out only the surroundings of a change, net by net (first draft, 1.0 to 1.2 times), masks of conducting neighbours with a flood fill (second draft): many badly predicted jumps.
-- One mask instead of several pairs for inputs that open several transistors at once: exactly as fast, more code.
-- Replaying the clock tree from a recording, state numbers for all islands: not built. The counts showed that the changes of the wires themselves (435 per cycle) and their 1 650 uses are now the larger part of the work.
+- 138 случайных программ, 259 460 команд;
+- 827 853 команды заводской игры и 270 978 команд её скрытой игры, сравнение всех регистров на каждой команде;
+- чтение памяти программ, делитель времени, 260 переходов в сон, элементы у площадок.
 
-## Weak points
+Расхождений не обнаружено. Компилятор rustc 1.96.1 воспроизводит двоичный файл из `core.rs` бит в бит.
 
-- Which of two changes in the same moment wins is a rule of the model, in the old core as well as in the new one; the real chip does not know it.
-- Breaking a transistor of the program memory costs a few milliseconds.
+## Отклонённые варианты
+
+- **Запоминание запросов средних групп целиком.** При 16, 64, 256 и 1024 местах на группу доля найденных ответов составляет 19, 38, 66 и 85 %. Этого мало для требуемого объёма памяти.
+- **Запоминание окрестности изменения вместо всей группы.** Доля найденных ответов — от 21 до 42 %.
+- **Запоминание запросов памяти программ.** При 256–4096 местах доля найденных ответов — от 34 до 90 %.
+- **Расчёт только окрестности изменения.** Первый вариант, цепь за цепью, дал ускорение в 1,0–1,2 раза. Второй вариант, маски проводящих соседей с заливкой, давал много неверно предсказанных переходов.
+- **Одна маска вместо нескольких пар для входов, открывающих сразу несколько транзисторов.** Скорость та же, код длиннее.
+- **Воспроизведение тактовых сигналов по записи и номера состояний для всех групп.** Не реализовано. Подсчёт показал, что основную часть работы теперь составляют сами изменения цепей (435 за такт) и 1 650 их применений.
+
+## Ограничения
+
+- Какое из двух одновременных изменений действует, определяет правило модели, одинаковое в прежнем и новом ядре. В настоящей микросхеме такого правила нет.
+- Удаление транзистора памяти программ занимает несколько миллисекунд.

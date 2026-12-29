@@ -1,96 +1,154 @@
-# KB1013VK1-2, a living die
+# KB1013VK1-2: a transistor-level model of the chip
 
-The 4-bit microcontroller of «Nu, pogodi!» and more than ten other Soviet Elektronika handheld games of the 1980s, a relative of the Sharp SM5A of Nintendo's first Game & Watch games. Read from die photographs and run **transistor by transistor**.
+The KB1013VK1-2 (КБ1013ВК1-2) is a Soviet single-chip microcomputer of the first half of the 1980s. It was the basis of the Elektronika handheld games, including "Nu, pogodi!" («Ну, погоди!»). This repository contains its circuit, reconstructed from two photographs of the die, and a model that executes a program on the circuit itself, transistor by transistor.
 
-### ▶ [Run it in the browser](https://fedor655.github.io/kb1013vk1-2/) (the page is in Russian)
+### ▶ [Open the model in the browser](https://fedor655.github.io/kb1013vk1-2/) (in Russian)
 
 > [!WARNING]
-> **There are almost certainly mistakes here.** The circuit (the *netlist*: the list of all transistors and of the wires between them) was read from two photographs by an AI, Claude, not by an engineer, and repaired until the factory's game ran on it. The same AI wrote all the programs and texts. It all works, but the chance that some transistors, wires and sizes were read wrongly is extremely high. Nobody has compared the copy with a real chip, and no engineer has reviewed it.
+> **The circuit almost certainly contains errors.** It was reconstructed from photographs by a neural network, Claude (Anthropic). No chip specialist has reviewed the result, and the model has not been compared with a real chip. Successful execution of a program shows that the circuit is functional. It does not prove that every element was read correctly.
 >
-> [How it was made and where mistakes come from](#how-it-was-made) · [Where to expect them](docs/limits.md) (in Russian)
+> [Sources of errors, an estimate of their number and the less reliable areas](docs/limits.md) (in Russian)
 
-[![The page](docs/img/page.jpg)](https://fedor655.github.io/kb1013vk1-2/)
-
-Nothing to install. The page does not run an emulator, it runs the netlist itself. An emulator is a retelling: somebody described what every instruction of the processor does. Here nobody described the instructions, there are only transistors and wires, and the program runs on them by itself. The transistors are simplified to switches, open or closed; currents and voltages are not modelled. You can watch the signals travel along the wires, and cut out any transistor to see what breaks.
-
-We [found](docs/origin.md) no other transistor-level model of this chip.
+[![Model of the die in the browser](docs/img/page.jpg)](https://fedor655.github.io/kb1013vk1-2/)
 
 *[Русская версия](README.md)*
 
-## How it was made
+## What the model shows
 
-The work was done by an AI, [Claude](https://claude.com), in four weeks of December 2026. A human, [fedor655](https://github.com/fedor655), had the idea, set the tasks and decided where to go next, but did not check the transistors themselves.
+An emulator reproduces the behaviour of a processor from a description of its instructions. In this model the instructions are not described anywhere. Only the transistors and the connections between them are given, and the execution of instructions results from their switching. A transistor is represented by a switch that is either open or closed; such a model is called switch-level. Currents and voltages are not calculated.
 
-1. We started from two photographs of the die, one with the metal and one without it. [Lisin YT](https://www.youtube.com/@lisinyt) took and shared them.
-2. A program written by the AI found the tracks, contacts and gates on the photographs and joined them into a netlist.
-3. Where the program was wrong, the AI looked at the photograph itself and corrected it. There are more than two thousand such corrections; 399 transistors were placed by the AI itself, one by one.
-4. The netlist was run in a simulator and repaired until the factory's game ran on it.
-5. The finished netlist was tested with random programs, by cutting out transistors, and against the 1987 article by the chip's designers.
+The page of the model provides:
 
-### Why there are probably many mistakes
+- the state of every net of the die while a program is running (a net is everything that is electrically connected together);
+- a game with its display, buttons and sound;
+- the photographs of the die in full resolution, with the recognised transistors marked;
+- removal of any transistor and observation of the consequences.
 
-- **It was repaired until it worked.** A mistake that disturbs nothing is still inside.
-- **There are only two detailed photographs**, and small places cannot be photographed again. The narrowest track is eight pixels wide, and specks and scratches hide some places.
-- **The tests do not see everything.** About one transistor in six can be cut out and none of the tests will notice.
-- **The sample is small.** A hundred random transistors looked at once more before publishing were all right. But that rules out only gross failure: up to 3%, some 250 transistors, may still be wrong.
-- **There have been mistakes before.** Two bits of the program were read wrongly, yet the game ran, and 65 million compared instructions did not show it. Fifteen forgotten transistors turned up at the very end: 11 in a second look at the die, 4 more thanks to the old article.
-- **The software model is not quite independent.** The netlist was compared with a model of the processor, but in several places the model itself had to be corrected to match the netlist. If the netlist is wrong there, both are wrong.
-- **The same AI wrote the descriptions**, and they may contain mistakes too.
+## Object of study
 
-### What is checked best
-
-- The factory's program was read from the photographs bit for bit: CRC32 `553e2b09` and SHA-1 are those of `im-13.bin` in MAME, the large open-source emulator of old games.
-- The order of the pads, the memories and the instruction set agree with the article by the chip's designers, except for four details ([list](docs/instructions.md#чем-кристалл-отличается-от-статьи-1987-года), in Russian) and one pin, 16.
-
-Found a mistake, or can you read a real chip? Please write in [Issues](https://github.com/fedor655/kb1013vk1-2/issues). That is the best help.
-
-## What is here
-
-| | |
+| Parameter | Value |
 |---|---|
-| [`netlist/`](netlist/) | every transistor, wire, pad and capacitor as CSV, most of it also as one JSON file |
-| [`web/`](web/) | the page: a switch-level simulator in Rust/WebAssembly and a software model of the processor that runs beside it and is compared with it at every step |
-| [`program/`](program/) | our own small game in assembly language, with its assembler |
-| [`lab/`](lab/) | test bench for Node.js: random programs, reading the program memory through the pads, faults |
-| [`tools/`](tools/) | how the netlist was extracted from the photographs, with the list of manual corrections |
-| [`docs/`](docs/) | descriptions (in Russian) |
+| Type | 4-bit single-chip microcomputer with a liquid-crystal display driver |
+| Functional equivalent | Sharp SM5A, used in the first 15 Nintendo Game & Watch models |
+| Technology | CMOS, aluminium gates, one metal layer |
+| Die size | about 4 × 5 mm |
+| Program memory | 1827 bytes |
+| Data memory | 65 cells of 4 bits |
+| Display | 72 segments: 36 pins and 2 common electrodes |
+| Clock | 16,384 machine cycles per second, 32,768 Hz crystal |
 
-## In short
+The history of the chip, information about its designers and earlier work are collected in [Origin of the chip](docs/origin.md) (in Russian).
 
-- 14,703 transistors with the factory's program (every 1 of the program is a transistor too), 4,444 wires, 57 pads. With our own game on the page there are 12,853. CMOS, aluminium gates, one metal layer. The die carries the numbers 1 to 10, probably one for each photomask.
-- The factory's program is a modified version of the «Nu, pogodi!» program; in MAME the same file belongs to another game, «Razvedchiki kosmosa» (Explorers of Space, IM-13). It has a hidden third game, already described in MAME: hold «Игра А» (Game A), press «Игра Б» (Game B), let go of А first, then of Б. This works only with the factory's program, not with our game on the page.
-- Over the course of the work, successive versions of the netlist ran 77.6 million instructions of the factory's game and 864 thousand instructions of random programs beside a software model of the processor: no difference. This does not prove that there are no mistakes.
-- Behaviour of the netlist that MAME's model of the processor does not have:
-  - only the first byte of a skipped two-byte instruction is skipped;
-  - `SSR` also overwrites the return address;
-  - CN is a flag separate from BP;
-  - `SMF` with CN set clears m′;
-  - only three bits of the operand of `5E` are decoded;
-  - `CEND` clears BL, BM, C, CB and the return register and leaves F in the accumulator;
-  - after power-on R is 0 and BP is whatever it happens to be;
-  - rows D–F of the data memory do not exist, writes to them are lost.
-- What the two test inputs do, worked out in detail: TEST1 low = instructions from outside, TEST0 low = the program memory shown on eight segment pins. So it should be possible to dump the ROM without decapping.
-- Each of the 8,479 transistors outside the program memory was cut out in turn: for 82% of them something breaks, 14% have a twin beside them, and for 4% nothing seems to change.
+## Source data
 
-## Try it
+Two panoramas of the same die, taken by [Lisin YT](https://www.youtube.com/@lisinyt) at 10× magnification, were used: one with the metal layer (10,309 × 7740 pixels) and one after the metal had been etched away (10,345 × 7849 pixels). One pixel corresponds to about 0.58 µm. The narrowest track is about 8 pixels wide.
 
-Needs [Node.js](https://nodejs.org) 18 or newer. The page also opens from disk: `web/index.html`.
+Reduced copies of the photographs are in [`photos/`](photos/), the full versions are in [Releases](https://github.com/fedor655/kb1013vk1-2/releases). Every element of the circuit has coordinates on the photograph, so any transistor can be checked independently.
+
+## Method
+
+1. **Image registration.** The image with metal was mapped to the coordinates of the image without metal. The residual error is less than one pixel.
+2. **Layer segmentation.** Metal, n+ and p+ diffusion areas (silicon with two kinds of dopant), the field (areas under thick oxide) and contact windows (openings in the oxide where metal meets silicon) were separated by colour and brightness.
+3. **Construction of connections.** Areas of metal and diffusion became the vertices of a graph, contacts became its edges. A connected component of the graph forms a net.
+4. **Regular blocks.** The data memory, the program memory and the instruction register were assembled from templates. The position of every cell was checked on the photograph.
+5. **Error correction.** Violations of CMOS logic and failures in simulation pointed to places of wrong recognition. Each such place was examined again on the photographs. More than 2000 corrections were made, and 399 transistors were added without automatic recognition.
+6. **Simulation and verification.** The circuit was run in a switch-level model and compared with a reference model of the processor, a program that executes the same instructions from their description.
+
+All stages were carried out by the neural network. Detailed description: [Method of reconstruction](docs/how-it-was-read.md) (in Russian).
+
+## Results
+
+| Circuit elements | Number |
+|---|---|
+| Transistors, including the factory program (it is fixed during manufacture: a transistor stands for one, its absence for zero) | 14,703 |
+| Transistors outside the program memory | 8,479 |
+| Nets | 4,444 |
+| Pads | 57 |
+| Load capacitors | 310 |
+| Resistors | 2 |
+
+Main findings:
+
+- The reconstructed circuit executes the factory program and arbitrary programs.
+- [Eight differences](docs/instructions.md#отличия-от-модели-mame) (in Russian) from the processor model of the MAME emulator were found in the behaviour of the reconstructed circuit. They have not been checked on a real chip.
+- The function of two [test pins](docs/factory-modes.md) (in Russian) was derived from the circuit. Simulation shows that the program can be read through them without opening the package. This has not been checked on a real chip.
+- For each of the 8,479 transistors, [the effect of its removal](docs/verification.md#испытание-удалением-транзисторов) (in Russian) was determined: for 82% operation is disturbed, 14% have a redundant counterpart, and for 4% no effect was detected.
+
+The results that could not be found in published work, and the degree to which they are confirmed, are given in [New results](docs/results.md) (in Russian).
+
+## Verification
+
+| Test | Volume | Discrepancies |
+|---|---|---|
+| Factory program, earlier versions of the circuit | 77.6 million instructions | 0 |
+| Factory program, published version of the circuit | 1.1 million instructions | 0 |
+| Random programs, earlier versions of the circuit | 504 programs, 864 thousand instructions | 0 |
+| Random programs, published version of the circuit | 138 programs, 259 thousand instructions | 0 |
+| [Program of the project](program/), published version of the circuit | 4.4 million instructions | 0 |
+| Checksums of the program read from the die | CRC32 and SHA-1 | match the [known values](docs/verification.md#контрольная-сумма-программы) (in Russian) |
+| Repeated inspection of random transistors on the photographs | 100 transistors | 0 |
+
+The absence of discrepancies does not rule out errors. The inspection of 100 random transistors is compatible with up to 3% of wrong elements, that is, about 250. Two bits of the program were initially read incorrectly, and 65 million executed instructions did not reveal the error. The conditions and limits of every test are described in [Verification](docs/verification.md) (in Russian).
+
+## Program in the memory of the model
+
+The factory program is not included in the repository. The program of the game "Nu, pogodi!" is [identical](docs/origin.md#родственные-микросхемы) (in Russian), byte for byte, to that of Nintendo's Mickey Mouse. The die under study carries a modified version of it, known from the game "Razvedchiki kosmosa" («Разведчики космоса», Space Explorers). The rights in the original program belong to Nintendo.
+
+The memory of the model holds a [program](program/) written for the project from scratch. It reproduces the functions of the factory game: two games, high scores, a clock and an alarm. A program read from one's own chip can be opened on the page of the model: the file stays in the browser and is not transmitted anywhere.
+
+The page offers three drawings of the display. The main one reproduces the display of the game "Elektronika IM-02"; the other two were created for the project. [Rights in the program, drawings and photographs](docs/rights.md) (in Russian).
+
+## Contents of the repository
+
+The descriptions inside the folders are in Russian.
+
+| Section | Contents |
+|---|---|
+| [`netlist/`](netlist/) | the circuit as tables: transistors, nets, pads, capacitors |
+| [`photos/`](photos/) | photographs of the die |
+| [`web/`](web/) | the page of the model and the switch-level model of the circuit |
+| [`program/`](program/) | the program for the chip and the assembler |
+| [`lab/`](lab/) | reproducible tests |
+| [`tools/`](tools/) | the programs used to reconstruct the circuit from the photographs |
+| [`docs/`](docs/) | documentation |
+
+Documentation:
+
+- [Origin of the chip and earlier work](docs/origin.md) (in Russian)
+- [Method of reconstruction](docs/how-it-was-read.md) (in Russian)
+- [Layout of the die](docs/die.md) (in Russian)
+- [Structure and operation of the chip](docs/how-it-works.md) (in Russian)
+- [Instruction set](docs/instructions.md) (in Russian)
+- [Test modes](docs/factory-modes.md) (in Russian)
+- [Verification](docs/verification.md) (in Russian)
+- [Errors and limitations](docs/limits.md) (in Russian)
+- [New results](docs/results.md) (in Russian)
+- [Open questions](docs/open-questions.md) (in Russian)
+- [Technical log](docs/journal.md) (in Russian)
+
+## Reproduction
+
+[Node.js](https://nodejs.org) version 18 or newer is required.
 
 ```
 git clone https://github.com/fedor655/kb1013vk1-2
 cd kb1013vk1-2
-node lab/exam.js 1 5              # five random programs on the transistors, all registers compared
-node lab/readout.js               # the ROM through the pads
+node lab/exam.js 1 5              # five random programs, comparison of all registers
+node lab/break.js 5307            # removal of transistor 5307 and analysis of the consequences
 ```
 
-The factory's program and the characters of the original game belong to others and are not in this repository; our own game sits in the ROM instead. A dump of your own chip can be opened on the page and stays in your browser: 1856 bytes, page × 64 + the value of the step counter, hex 80 in place 3F of every page.
+The page of the model also opens without a server: `web/index.html`. The full-resolution photographs are not loaded in this case.
 
-## Credits
+Reports of errors and results of measurements on a real chip are welcome in [Issues](https://github.com/fedor655/kb1013vk1-2/issues).
 
-- **[Lisin YT](https://www.youtube.com/@lisinyt)**, co-author: decapped and photographed the die ([video](https://www.youtube.com/watch?v=jzJBuuAwXrc), [panoramas](https://drive.google.com/drive/folders/1w8KKNV0QG8LArJFnCUi_YeTZEaJWsvS4)). None of this would exist without the photographs.
-- **[fedor655](https://github.com/fedor655)**: idea and project lead.
-- **Claude (Anthropic)**: recognition, netlist, simulator, tests, page, game and texts.
+## Authors and sources
 
-The software model of the processor is rewritten from the sm510 core of [MAME](https://github.com/mamedev/mame/tree/master/src/devices/cpu/sm510) by hap. All mistakes in reading the photographs are ours, not those of Lisin YT or MAME.
+- **[Lisin YT](https://www.youtube.com/@lisinyt)** — decapsulation and microphotography of the die, [video](https://www.youtube.com/watch?v=jzJBuuAwXrc) (in Russian). Co-author of the project.
+- **[fedor655](https://github.com/fedor655)** — formulation of the task, project management.
+- **Claude (Anthropic)** — recognition, circuit, switch-level model, tests, program, documentation.
 
-Programs: [MIT](LICENSE). Model of the processor: [BSD-3-Clause](LICENSES/BSD-3-Clause.txt). Data, drawings and texts: [CC BY 4.0](LICENSES/CC-BY-4.0.txt), except the digits, clock signs, labels and case of the game, which were measured on a photograph by perepelin30: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [What belongs to whom](docs/rights.md) (in Russian).
+The reference model of the processor is based on the sm510 core of the [MAME](https://github.com/mamedev/mame/tree/master/src/devices/cpu/sm510) emulator, written by hap. The author of the photographs and the authors of MAME bear no responsibility for errors of the reconstruction. [Full list](AUTHORS.md) (in Russian).
+
+## Licences
+
+Programs are under the [MIT](LICENSE) licence, the reference model of the processor under [BSD-3-Clause](LICENSES/BSD-3-Clause.txt), data and texts under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). These licences do not cover the photographs of the die, the drawing of the IM-02 display, some details of the other two drawings (measured on a photograph by perepelin30, CC BY-SA 4.0) or trade marks. The applicable terms are given in [Rights and licences](docs/rights.md) (in Russian).

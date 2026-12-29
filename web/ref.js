@@ -101,7 +101,7 @@ function refLib() {
       }
       const res = this.compare(r, dv, 1 - (o[1] >> 4 & 1)); if (res) return res;
       // the piezo: over every sound the chip must flip it exactly as many times as the model
-      const p = this.pads & 1, m = r.r & 1; if (p !== this.p1) { this.p1 = p; this.f1++; this.fq = this.cyc; } if (m !== this.p2) { this.p2 = m; this.f2++; this.fq = this.cyc; } if ((this.f1 || this.f2) && this.cyc - this.fq > 60) { if (this.f1 !== this.f2) return this.fail("звук", `пищалка качнулась ${this.f1} раз, а по модели ${this.f2}`); this.sounds++; this.f1 = this.f2 = 0; }
+      const p = this.pads & 1, m = r.r & 1; if (p !== this.p1) { this.p1 = p; this.f1++; this.fq = this.cyc; } if (m !== this.p2) { this.p2 = m; this.f2++; this.fq = this.cyc; } if ((this.f1 || this.f2) && this.cyc - this.fq > 60) { if (this.f1 !== this.f2) return this.fail("звук", `переключений вывода звука в схеме: ${this.f1}, в модели: ${this.f2}`); this.sounds++; this.f1 = this.f2 = 0; }
       const h = this.H[this.hi = (this.hi + 1) % 6]; h.set(r.ox); h.set(r.o, 9); h[18] = r.r; if (this.cyc > 12 && this.cyc % 20 === 0) return this.glass(); return null;
     }
     compare(r, dv, gq) {
@@ -118,7 +118,7 @@ function refLib() {
         if (all) { const v = this.read("sl") | this.read("b10") << 10; if (v !== (back & 0x43f) && v !== (r.stack & 0x43f)) return this.fail("регистр", `место возврата: в схеме ${hx(v, 3)}, в модели ${hx(back & 0x43f, 3)}`); }          // SSR and TRS write it already while they are being fetched
       }
       if (this.dta) { this.seen |= dv; this.dtaWait = true; } if (this.fell && this.cyc - this.tf >= 2) { r.gamma = 1; this.fell = false; }
-      const [a, b] = this.exp.shift(); if (a !== this.addr) return this.fail("адрес", `схема пошла на адрес ${hx(this.addr, 3)}, модель на ${hx(a, 3)}`); if (b !== this.ir) return this.fail("команда", `в регистре команд ${hx(this.ir, 2)}, по модели ${hx(b, 2)}`);
+      const [a, b] = this.exp.shift(); if (a !== this.addr) return this.fail("адрес", `схема пошла на адрес ${hx(this.addr, 3)}, модель на ${hx(a, 3)}`); if (b !== this.ir) return this.fail("команда", `в регистре команды ${hx(this.ir, 2)}, по модели ${hx(b, 2)}`);
       if (this.cyc % 50 === 0 && !this.exp.length) { this.mem++; const c = this.c, x = c.x, l = c.head.reg.ram, k = c.head.reg.ramkey; for (let i = 0; i < l.length; i++) { let v = 0; for (let j = 0; j < 4; j++) v |= x.get(l[i][j]) << j; if (v !== r.ram[k[i]]) return this.fail("память", `ячейка памяти ${k[i] >> 4}.${hx(k[i] & 15)}: в схеме ${v}, в модели ${r.ram[k[i]]}`); } }
       return null;
     }
@@ -130,14 +130,14 @@ function refLib() {
     glass() {                                                 // the registers of the screen and the pads of the buttons and the piezo; the model may be up to two commands ahead
       const x = this.c.x, g = this.c.head.reg, W = (l, off, what) => { const v = new Uint8Array(9); for (let i = 0; i < 36; i++) v[i >> 2] |= x.get(l[i]) << (i & 3); return this.H.some(h => v.every((q, i) => q === h[off + i])) ? null : this.fail("экран", what); }; this.disp++;
       this.moved();
-      return W(g.wp, 0, "регистр экрана W′ не такой, как в модели") || W(g.w, 9, "регистр экрана W не такой, как в модели") || (this.H.some(h => ((this.pads & 1) | (this.pads << 1 & 12 ^ 12)) === (h[18] & 13)) ? null : this.fail("выводы", "выводы кнопок и пищалки не такие, как в модели"));
+      return W(g.wp, 0, "регистр индикатора W′ не совпадает с моделью") || W(g.w, 9, "регистр индикатора W не совпадает с моделью") || (this.H.some(h => ((this.pads & 1) | (this.pads << 1 & 12 ^ 12)) === (h[18] & 13)) ? null : this.fail("выводы", "выводы кнопок и звука не совпадают с моделью"));
     }
     lit() { return (this.r.bp & 9) === 1; }
     moved() { const p = this.lit() ? this.r.o.join() + "/" + this.r.ox.join() : "dark"; if (p !== this.pic) { this.pic = p; this.still = this.cyc; } }          // since when the picture of the model stands still
     /* what the glass shows (0..255 for each of the 72 figures), once the picture of the model has not changed for a fifth of a second */
     picture(shade) {
       if (this.state !== "ok" || this.cyc < 6000) return null; this.moved(); if (this.cyc - this.still < 3400) return null; const r = this.r, lit = this.lit(); this.pics = (this.pics || 0) + 1;
-      for (let i = 0; i < 72; i++) { const l = i < 36 ? r.o : r.ox, w = lit ? l[(i % 36) >> 2] >> (i & 3) & 1 : 0; if (w ? shade[i] < 200 : shade[i] > 55) return this.fail("картинка", (w ? "на экране не горит" : "на экране зря горит") + " фигурка " + i); } return null;
+      for (let i = 0; i < 72; i++) { const l = i < 36 ? r.o : r.ox, w = lit ? l[(i % 36) >> 2] >> (i & 3) & 1 : 0; if (w ? shade[i] < 200 : shade[i] > 55) return this.fail("картинка", (w ? "на табло не видна" : "на табло лишняя") + " фигурка " + i); } return null;
     }
   }
   return { Model, Check, fold, lfsr, dis };

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Живой кристалл КБ1013ВК1-2: советская микросхема на транзисторах</title>
-<meta name="description" content="Микросхема советской электронной игры, которую нейросеть прочитала по двум фотографиям кристалла и запустила в браузере транзистор за транзистором. С настоящей микросхемой её не сравнивали, ошибки почти наверняка есть.">
-<meta property="og:title" content="Живой кристалл КБ1013ВК1-2">
-<meta property="og:description" content="Советская микросхема 1980-х: нейросеть прочитала её по двум фотографиям и запустила в браузере транзистор за транзистором. Работает, но ошибки почти наверняка есть.">
+<title>КБ1013ВК1-2: модель микросхемы на уровне транзисторов</title>
+<meta name="description" content="Советская однокристальная микро-ЭВМ КБ1013ВК1-2, восстановленная по двум фотографиям кристалла до уровня транзисторов. Модель работает в браузере. С настоящей микросхемой она не сравнивалась, возможны ошибки.">
+<meta property="og:title" content="КБ1013ВК1-2: модель микросхемы на уровне транзисторов">
+<meta property="og:description" content="Схема советской микро-ЭВМ, восстановленная по двум фотографиям кристалла, работает в браузере транзистор за транзистором. С настоящей микросхемой не сравнивалась, возможны ошибки.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://fedor655.github.io/kb1013vk1-2/preview.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23ffc66d' stroke-width='2.500' d='M9 3v5M16 3v5M23 3v5M9 24v5M16 24v5M23 24v5M3 9h5M3 16h5M3 23h5M24 9h5M24 16h5M24 23h5'/%3E%3Crect x='7' y='7' width='18' height='18' rx='2' fill='%23221e2b' stroke='%23ffc66d' stroke-width='2'/%3E%3C/svg%3E">
@@ -15,36 +15,37 @@
 <body>
 <aside id="side">
   <header>
-    <h1>Живой кристалл КБ1013ВК1-2</h1>
-    <p>Советская микросхема 1980-х, прочитанная по фотографиям кристалла. Игру ведёт не эмулятор, а сама схема: <b id="n-tr">12 853</b> <span id="n-trw">транзистора</span>.</p>
-    <p class="warn"><b>Всё работает, но здесь почти наверняка есть ошибки.</b> Схему прочитала по двум фотографиям нейросеть и чинила, пока на ней не пошла игра. Инженер её не проверял, с настоящей микросхемой никто не сравнивал. <a href="https://github.com/fedor655/kb1013vk1-2#как-это-сделано">Как это сделано</a></p>
+    <h1>КБ1013ВК1-2: модель кристалла</h1>
+    <p>Советская однокристальная микро-ЭВМ первой половины 1980-х годов. Схема восстановлена по двум фотографиям кристалла. Программу выполняет сама схема, <b id="n-tr">13 862</b> <span id="n-trw">транзистора</span>, а не эмулятор процессора.</p>
+    <p class="warn"><b>В схеме почти наверняка есть ошибки.</b> По снимкам её восстановила нейросеть Claude (Anthropic). Специалист по микросхемам результат не проверял, с настоящей микросхемой модель не сравнивалась. <a href="https://github.com/fedor655/kb1013vk1-2/blob/main/docs/limits.md">Погрешности и ограничения</a></p>
   </header>
 
   <section class="device" aria-label="Игра">
     <div class="plate">
       <svg class="deco" viewBox="0 0 100 54.2" aria-hidden="true">
-        <g transform="translate(4.600 2.400)" fill="none" stroke="#131314" stroke-width=".55"><rect x="2.200" y="1.400" width="8.600" height="5.200" rx=".6"/><path d="M4 1.400V0M6.500 1.400V0M9 1.400V0M4 6.600V8M6.500 6.600V8M9 6.600V8M2.200 4H.8M10.800 4h1.400"/><text x="6.500" y="4.900" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="2.900" textLength="6.400" lengthAdjust="spacingAndGlyphs" fill="#131314" stroke="none">1013</text></g>
+        <g class="look-toy"><circle cx="11" cy="6.1" r="4.7" fill="none" stroke="#131314" stroke-width=".3" stroke-dasharray="26.6 2.930" stroke-dashoffset="-1.465" transform="rotate(180 11 6.1)"/><circle cx="6.2" cy="6.1" r=".95" fill="#131314"/><text x="7.700" y="8.150" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="5.700" textLength="6.700" lengthAdjust="spacingAndGlyphs" fill="#131314">ИМ</text></g>
+        <g class="look-own" transform="translate(4.600 2.400)" fill="none" stroke="#131314" stroke-width=".55"><rect x="2.200" y="1.400" width="8.600" height="5.200" rx=".6"/><path d="M4 1.400V0M6.500 1.400V0M9 1.400V0M4 6.600V8M6.500 6.600V8M9 6.600V8M2.200 4H.8M10.800 4h1.400"/><text x="6.500" y="4.900" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="2.900" textLength="6.400" lengthAdjust="spacingAndGlyphs" fill="#131314" stroke="none">1013</text></g>
         <path fill="#131314" d="M3 32.450 7.450 33.800 5.900 35.700zM2.750 52.150 7.400 50.650 5.700 48.750zM96.900 32.350 92.500 33.700 94.150 35.700zM97.400 51.950 92.750 50.450 94.300 48.650z"/>
       </svg>
       <div class="bezel">
-        <span class="t1">ЛОВИ КРИСТАЛЛ</span>
-        <div class="window"><svg id="lcd" viewBox="57 44 1489 941" role="img" aria-label="Экран игры"></svg><div id="lcdnote"></div></div>
-        <span class="t2">КБ1013ВК1-2</span>
+        <span class="t1 look-toy" aria-label="Ну, погоди!">НУ<i>,</i>ПОГОДИ!</span><span class="t1 look-wolf">ВОЛК И ЯЙЦА</span><span class="t1 look-robot">ЛОВИ КРИСТАЛЛ</span>
+        <div class="window"><svg id="lcd" viewBox="57 44 1489 941" role="img" aria-label="Табло игры"></svg><div id="lcdnote"></div></div>
+        <span class="t2 look-toy">ЭЛЕКТРОНИКА ИМ 02</span><span class="t2 look-own">КБ1013ВК1-2</span>
       </div>
       <div class="joys l">
-        <button class="joy lu" data-key="lu" aria-label="Левая верхняя лента, клавиша Q"><kbd>Q</kbd></button>
-        <button class="joy ld" data-key="ld" aria-label="Левая нижняя лента, клавиша A"><kbd>A</kbd></button>
+        <button class="joy lu" data-key="lu" aria-label="Левый верхний лоток, клавиша Q"><kbd>Q</kbd></button>
+        <button class="joy ld" data-key="ld" aria-label="Левый нижний лоток, клавиша A"><kbd>A</kbd></button>
       </div>
       <div class="keys">
         <div class="ov"><button data-key="gamea" aria-label="Игра А, клавиша 1"></button><span>игра А</span></div>
         <div class="ov"><button data-key="gameb" aria-label="Игра Б, клавиша 2"></button><span>игра Б</span></div>
         <div class="ov"><button data-key="time" aria-label="Время, клавиша 3"></button><span>время</span></div>
-        <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17q3-2 3-7 0-5 5-6 4 0 4 6 0 5 3 7zM10 19q2 3 5 0"/></svg><button data-key="alarm" aria-label="Кнопка под колокольчиком, клавиша 4"></button></div>
-        <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2.6" d="M3 15h.01M5 9h.01M9 5.200h.01M15 5.200h.01M19 9h.01M21 15h.01"/><path stroke-width="2.200" d="M12 16V9M12 16l5.500 1"/></svg><button id="reset" aria-label="Сброс, клавиша R" title="Сброс: как будто вынули и вставили батарейки"></button></div>
+        <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17q3-2 3-7 0-5 5-6 4 0 4 6 0 5 3 7zM10 19q2 3 5 0"/></svg><button data-key="alarm" aria-label="Будильник, клавиша 4"></button></div>
+        <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2.6" d="M3 15h.01M5 9h.01M9 5.200h.01M15 5.200h.01M19 9h.01M21 15h.01"/><path stroke-width="2.200" d="M12 16V9M12 16l5.500 1"/></svg><button id="reset" aria-label="Сброс, клавиша R" title="Сброс: равносилен отключению и включению питания"></button></div>
       </div>
       <div class="joys r">
-        <button class="joy ru" data-key="ru" aria-label="Правая верхняя лента, клавиша P"><kbd>P</kbd></button>
-        <button class="joy rd" data-key="rd" aria-label="Правая нижняя лента, клавиша L"><kbd>L</kbd></button>
+        <button class="joy ru" data-key="ru" aria-label="Правый верхний лоток, клавиша P"><kbd>P</kbd></button>
+        <button class="joy rd" data-key="rd" aria-label="Правый нижний лоток, клавиша L"><kbd>L</kbd></button>
       </div>
     </div>
   </section>
@@ -52,23 +53,24 @@
   <section class="run" aria-label="Ход времени">
     <div class="row">
       <div class="seg" id="pace" role="group" aria-label="Скорость">
-        <button data-pace="pause">Пауза</button><button data-pace="slow">Медленно</button><button data-pace="run" class="on">Полный ход</button>
+        <button data-pace="pause">Пауза</button><button data-pace="slow">Замедленно</button><button data-pace="run" class="on">Полная скорость</button>
       </div>
-      <button id="big" aria-pressed="false">Крупно</button>
+      <button id="big" aria-pressed="false">Только игра</button>
     </div>
     <div class="slowbox" id="slowbox" hidden>
       <div class="seg" id="slowset" role="group" aria-label="Во сколько раз медленнее">
-        <button data-x="2">в 2 раза</button><button data-x="4">в 4</button><button data-x="16">в 16</button><button data-x="1000">в 1000</button><button data-x="8192">сигналы</button>
+        <button data-x="2">в 2 раза</button><button data-x="4">в 4</button><button data-x="16">в 16</button><button data-x="1000">в 1000</button><button data-x="8192">в 8192</button>
       </div>
       <input type="range" id="slow" min="0" max="1000" value="933" aria-label="Замедление">
       <p id="slowv"></p>
     </div>
-    <div class="stepbox" id="stepbox" hidden><button id="step1">Четверть такта</button><button id="step4">Целый такт</button><button id="seek">До смены картинки</button></div>
+    <div class="stepbox" id="stepbox" hidden><button id="step1">Четверть такта</button><button id="step4">Целый такт</button><button id="seek">До смены изображения</button></div>
     <div class="row snd"><button id="snd" aria-pressed="false">Звук выключен</button><input type="range" id="vol" min="0" max="100" value="45" aria-label="Громкость"></div>
+    <div class="row looks"><span>Табло</span><div class="seg" id="look" role="group" aria-label="Рисунок табло"><button data-look="toy" class="on">ИМ-02</button><button data-look="wolf">Волк</button><button data-look="robot">Робот</button></div></div>
   </section>
 
   <section class="now" aria-live="off">
-    <div class="state" id="state">Запускаю схему…</div>
+    <div class="state" id="state">Запуск схемы…</div>
     <div class="bar"><i id="ratebar"></i></div>
     <dl>
       <dt>Скорость</dt><dd id="s-rate">—</dd>
@@ -79,49 +81,52 @@
   </section>
 
   <section class="check" id="check" data-state="wait">
-    <h2>Живая сверка</h2>
-    <p id="chk">Рядом со схемой идёт программная модель процессора.</p>
-    <button id="mend" hidden>Починить и перезапустить</button>
+    <h2>Сравнение с эталонной моделью</h2>
+    <p id="chk">Параллельно со схемой работает эталонная модель процессора.</p>
+    <button id="mend" hidden>Восстановить и перезапустить</button>
   </section>
 
   <section class="prog">
     <h2>Программа: <span id="prog-name">—</span></h2>
     <p class="hint" id="prog-note"></p>
-    <div class="row"><button id="prog-open">Открыть свой файл</button><button id="prog-back" hidden>Вернуть нашу игру</button><input type="file" id="prog-file" accept=".bin,.rom,application/octet-stream" hidden></div>
+    <div class="row"><button id="prog-open">Открыть свой файл</button><button id="prog-back" hidden>Вернуть программу проекта</button><input type="file" id="prog-file" accept=".bin,.rom,application/octet-stream" hidden></div>
   </section>
 
   <section class="mem">
     <h2>Память данных</h2>
-    <p class="hint">65 цифр, каждая лежит в четырёх ячейках кристалла. Наведение на цифру подсвечивает их.</p>
+    <p class="hint">65 четырёхразрядных ячеек. Наведение на цифру подсвечивает её место на кристалле.</p>
     <table id="ram"></table>
   </section>
 
   <details class="help">
-    <summary>Как играть и что здесь видно</summary>
-    <p><b>Игра.</b> Четыре ленты везут кристаллы, робот ловит их дуршлагом. «Игра А» спокойнее, «игра Б» быстрее. Четыре красные кнопки ставят дуршлаг к одной из лент. Упавший кристалл разбивается, осколок утаскивает мышь.</p>
-    <p><b>Промахи.</b> После третьего промаха игра кончается. Пока из люка выглядывает кот, промах считается за половину. На 200 и 500 очках промахи прощаются.</p>
-    <p><b>Часы.</b> После включения на секунду загораются все фигурки, потом идут часы: правая верхняя кнопка прибавляет минуты, левая верхняя — часы. Большую часть времени чип при этом спит.</p>
-    <p><b>Кристалл.</b> Светлый провод — напряжение есть, тёмный — нет. Наведение подсвечивает провод целиком и говорит, что по нему идёт, щелчок закрепляет его. Колесо мыши или два пальца меняют масштаб. Что такое такт, накопитель и команда, простыми словами: <a href="https://github.com/fedor655/kb1013vk1-2/blob/main/docs/how-it-works.md">как работает кристалл</a>.</p>
-    <p><b>Поломки.</b> «Сломать» вырезает из схемы любой транзистор щелчком. Сверка покажет, на какой команде схема ошиблась. Многие поломки незаметны: рядом стоит транзистор, который делает ту же работу.</p>
-    <p><b>Можно ли этому верить?</b> Схему по двум фотографиям прочитала нейросеть Claude, а человек транзисторы не проверял. Чинили её, пока не заработала, поэтому ошибки, которые ничему не мешают, так и остались внутри. Зелёная сверка значит только одно: схема считает так же, как программная модель процессора. <a href="https://github.com/fedor655/kb1013vk1-2/blob/main/docs/limits.md">Где ждать ошибок</a>.</p>
-    <p><b>Другая программа.</b> В кристалл можно положить любую программу на 1 856 байт: свою (<a href="https://github.com/fedor655/kb1013vk1-2/tree/main/program#написать-своё">ассемблер и пример</a> лежат в репозитории) или ту, что прочитана из своей микросхемы. Заводской игры здесь нет: она принадлежит другим.</p>
-    <p><b>Клавиши.</b> <kbd>Q</kbd> <kbd>A</kbd> <kbd>P</kbd> <kbd>L</kbd> красные кнопки, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> игра А, игра Б, время, <kbd>Пробел</kbd> пауза, <kbd>→</kbd> шаг, <kbd>R</kbd> сброс.</p>
+    <summary>Управление и пояснения</summary>
+    <p><b>Игра.</b> Яйца катятся по четырём лоткам. Красные кнопки ставят волка с корзиной к одному из них. В игре А один лоток всегда свободен, в игре Б работают все четыре и темп выше.</p>
+    <p><b>Промахи.</b> Разбитое яйцо — промах, а пока в окне виден заяц — половина промаха. После третьего промаха игра заканчивается. На 200 и 500 очках промахи списываются.</p>
+    <p><b>Рекорд.</b> Пока нажата кнопка «игра А» или «игра Б», на табло показан рекорд этой игры. Игра начинается, когда кнопку отпускают.</p>
+    <p><b>Часы и будильник.</b> Правые красные кнопки прибавляют минуты, левые — часы. Маленькая кнопка под колокольчиком открывает будильник, каждое нажатие включает или выключает его. Время звонка задают те же красные кнопки, кнопка «время» возвращает к часам. Маленькая кнопка под циферблатом — сброс.</p>
+    <p><b>Кристалл.</b> Светлая цепь имеет высокий уровень напряжения, тёмная — низкий. Цепь — это всё, что соединено между собой. Наведение подсвечивает цепь целиком и сообщает её назначение, щелчок оставляет подсветку и пояснение на экране. Масштаб меняют колесом мыши или двумя пальцами. Что такое такт, команда и накопитель, объяснено в описании <a href="https://github.com/fedor655/kb1013vk1-2/blob/main/docs/how-it-works.md">работы микросхемы</a>.</p>
+    <p><b>Режимы.</b> «Сигналы» показывает уровень каждой цепи, «Активность» — как часто цепь переключается, «Значимость» — что нарушается при удалении транзистора, «Фото» — снимки кристалла, «Слои» — распознанные материалы кристалла.</p>
+    <p><b>Фото.</b> Снимки кристалла, по которым восстановлена схема. При увеличении видны рамки распознанных транзисторов, поэтому каждый из них можно сравнить со снимком.</p>
+    <p><b>Удаление транзисторов.</b> В режиме «Удаление» щелчок исключает транзистор из схемы. Сравнение с эталонной моделью указывает команду, на которой возникло расхождение. Удаление многих транзисторов незаметно: их функцию выполняют дублирующие.</p>
+    <p><b>Достоверность.</b> Схему по двум фотографиям восстановила нейросеть Claude (Anthropic). Ошибки распознавания устранялись, пока не исчезли расхождения с эталонной моделью. Ошибка, которая не влияет на работу, при этом остаётся незамеченной. Отсутствие расхождений означает только, что схема вычисляет так же, как эталонная модель процессора. <a href="https://github.com/fedor655/kb1013vk1-2/blob/main/docs/limits.md">Погрешности и ограничения</a>.</p>
+    <p><b>Программа.</b> В памяти модели находится программа, написанная для проекта; она повторяет функции заводской игры. Заводская программа не публикуется: права на неё принадлежат другим лицам. Программу, прочитанную из собственной микросхемы (1856 байт), или <a href="https://github.com/fedor655/kb1013vk1-2/tree/main/program">собственную программу</a> можно открыть кнопкой «Открыть свой файл». Файл остаётся в браузере и никуда не передаётся. При следующем открытии страницы программа из него запускается автоматически.</p>
+    <p><b>Клавиши.</b> <kbd>Q</kbd> <kbd>A</kbd> <kbd>P</kbd> <kbd>L</kbd> — красные кнопки, <kbd>1</kbd> игра А, <kbd>2</kbd> игра Б, <kbd>3</kbd> время, <kbd>4</kbd> будильник, <kbd>Пробел</kbd> пауза, <kbd>→</kbd> шаг в четверть такта, <kbd>R</kbd> сброс.</p>
     <p id="proof"></p>
   </details>
 
   <footer>
-    <p>Кристалл вскрыл и сфотографировал <a href="https://www.youtube.com/watch?v=jzJBuuAwXrc">Lisin YT</a>. Схема, симулятор и проверки: <a href="https://github.com/fedor655/kb1013vk1-2">github.com/fedor655/kb1013vk1-2</a>. Нашли ошибку? <a href="https://github.com/fedor655/kb1013vk1-2/issues">Напишите</a>.</p>
-    <p class="small">Цифры и надписи табло измерены по <a href="https://commons.wikimedia.org/wiki/File:Nupogodi.jpg">фотографии perepelin30</a> (CC BY-SA 4.0). Модель процессора переписана с ядра MAME, автор hap (<a href="BSD-3-Clause.txt">BSD-3-Clause</a>). <a href="https://github.com/fedor655/kb1013vk1-2/blob/main/docs/rights.md">Что здесь чьё</a>.</p>
+    <p>Фотографии кристалла: <a href="https://www.youtube.com/watch?v=jzJBuuAwXrc">Lisin YT</a>. Схема, исходные тексты и описание: <a href="https://github.com/fedor655/kb1013vk1-2">github.com/fedor655/kb1013vk1-2</a>. Сообщения об ошибках: <a href="https://github.com/fedor655/kb1013vk1-2/issues">Issues</a>.</p>
+    <p class="small">Табло и корпус воспроизводят игру «Электроника ИМ-02» по <a href="https://commons.wikimedia.org/wiki/File:Nupogodi.jpg">фотографии perepelin30</a> (CC BY-SA 4.0). Волк и Заяц — персонажи мультфильма «Ну, погоди!», права принадлежат киностудии «Союзмультфильм»; здесь они показаны как часть описания устройства. Эталонная модель процессора основана на ядре MAME, автор hap (<a href="BSD-3-Clause.txt">BSD-3-Clause</a>). <a href="https://github.com/fedor655/kb1013vk1-2/blob/main/docs/rights.md">Права и лицензии</a>.</p>
   </footer>
 </aside>
 
-<main id="stage">
+<main id="stage" data-photo="data/photo.js" data-tiles="photo">
   <canvas id="gl"></canvas>
   <div id="marks"></div>
   <div id="tags"></div>
   <div class="tools">
     <div class="seg" id="mode" role="group" aria-label="Что показывать">
-      <button data-mode="0" class="on">Сигналы</button><button data-mode="1">Где идёт работа</button><button data-mode="3">Что важно</button><button data-mode="2">Слои</button>
+      <button data-mode="0" class="on">Сигналы</button><button data-mode="1">Активность</button><button data-mode="3">Значимость</button><button data-mode="2">Фото</button><button data-mode="4">Слои</button>
     </div>
     <div class="checks">
       <label><input type="checkbox" id="l-metal" checked>Металл</label>
@@ -129,17 +134,19 @@
       <label><input type="checkbox" id="l-tr" checked>Транзисторы</label>
       <label><input type="checkbox" id="l-tag" checked>Подписи</label>
     </div>
-    <button id="break" aria-pressed="false">Сломать</button>
+    <button id="break" aria-pressed="false">Удаление</button>
   </div>
   <div class="broken" id="broken" hidden>
-    <h3>Поломки</h3>
-    <p id="b-hint">Щелчок по транзистору вырезает его из схемы, ещё один возвращает.</p>
+    <h3>Удаление транзисторов</h3>
+    <p id="b-hint">Щелчок удаляет транзистор из схемы, повторный щелчок возвращает его.</p>
     <div class="tries" id="tries"></div>
     <ul id="b-list"></ul>
-    <button id="b-mend" hidden>Починить всё и перезапустить</button>
+    <button id="b-mend" hidden>Вернуть все и перезапустить</button>
   </div>
   <div class="legend" id="legend" hidden></div>
-  <div class="zoom"><button id="zin" aria-label="Ближе">+</button><button id="zout" aria-label="Дальше">−</button><button id="zfit">Весь кристалл</button></div>
+  <template id="about-photo"><h3>Фотографии кристалла</h3><p>Съёмка Lisin YT, увеличение 10×. Флажок «Металл» переключает снимки: с металлом и после его стравливания.</p><p>Рамки при увеличении — распознанные транзисторы: зелёные n-канальные, розовые p-канальные. В области памяти программ рамок нет: в кристалле на снимке записана заводская программа, в модели — другая.</p><form><input aria-label="Координаты на снимке" placeholder="x, y из таблиц" inputmode="numeric"><button>Показать</button></form></template>
+  <template id="about-layers"><h3>Распознанные слои</h3><div><i style="background:#e6e0bd"></i>металл</div><div><i style="background:#9ec75c"></i>диффузия n+</div><div><i style="background:#4c99cc"></i>диффузия p+</div><div><i style="background:#8c78ab"></i>поле (толстый окисел)</div><p>Карта получена разметкой фотографий, по ней составлена схема.</p></template>
+  <div class="zoom"><span id="pos"></span><button id="zin" aria-label="Ближе">+</button><button id="zout" aria-label="Дальше">−</button><button id="zfit">Весь кристалл</button></div>
   <div class="card" id="card" hidden><button id="unpin" aria-label="Снять закрепление" hidden>×</button><h3 id="c-name"></h3><p id="c-text"></p><canvas id="scope" width="520" height="72" hidden></canvas></div>
   <div class="fail" id="fail" hidden></div>
 </main>
@@ -150,6 +157,7 @@
 <script src="data/names.js"></script>
 <script src="data/maps.js"></script>
 <script src="data/art.js"></script>
+<script src="data/looks.js"></script>
 <script src="data/faults.js"></script>
 <script src="data/proof.js"></script>
 <script src="chip.js"></script>

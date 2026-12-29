@@ -1,4 +1,4 @@
-name: Проверить и выложить
+name: Проверка и публикация
 
 on:
   push:
@@ -24,11 +24,11 @@ jobs:
         include:
           - name: Случайные программы
             run: node lab/exam.js 1 12
-          - name: Программы снаружи, чтение памяти через выводы
+          - name: "Тестовые режимы: ввод команд извне, чтение памяти программ"
             run: node lab/exam.js 1 12 outside && node lab/readout.js
-          - name: Включение, сон, время, выводы
+          - name: Включение, сон, делитель времени, выводы
             run: node lab/exam.js 1 2 cold && node lab/sleep.js && node lab/divider.js && node lab/pads.js
-          - name: Наша игра
+          - name: Программа проекта
             run: node program/check.js
     steps:
       - uses: actions/checkout@v7
@@ -38,7 +38,7 @@ jobs:
       - run: ${{ matrix.run }}
 
   deploy:
-    name: Страница
+    name: Страница модели
     needs: test
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest

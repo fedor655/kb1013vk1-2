@@ -1,11 +1,11 @@
-/* node test_asm.js : проверка ассемблера.  1) каждая команда против обратного ассемблера проекта (web/ref.js); 2) порядок мест на странице против модели; 3) переходы, вызовы, раскладка;
-   4) каждая ошибка, о которой он обещает сказать.  Схема нужна только для первого пункта: без неё он пропускается */
-const { assemble, report, RING } = require("./asm.js"), { Machine } = require("./model.js"); let n = 0, bad = 0;
-const ok = (v, what) => { n++; if (!v) { bad++; console.log("НЕ ТАК:", what); } };
+/* node test_asm.js : проверка ассемблера.  1) каждая команда сверяется с обратным ассемблером проекта (web/ref.js); 2) порядок мест на странице сверяется с моделью; 3) переходы, вызовы, раскладка;
+   4) сообщения об ошибках: их тексты берутся из asm.js, и каждое должно быть вызвано хотя бы одним примером.  Файлы папки web нужны только для первого пункта: без них он пропускается */
+const fs = require("fs"), path = require("path"), { assemble, report, RING } = require("./asm.js"), { Machine } = require("./model.js"); let n = 0, bad = 0;
+const ok = (v, what) => { n++; if (!v) { bad++; console.log("ОШИБКА:", what); } };
 const S = "\n.part start page=15\n.org\n";
 
 /* 1. каждая команда */
-let dis = null; try { const d = require("./where.js").reference().dis, one = s => s.toUpperCase().replace(/ 0+(?=[0-9A-F])/, " "); dis = (a, b) => one(d(a, b)); } catch (e) { console.log("обратного ассемблера нет, пункт 1 пропущен"); }
+let dis = null; try { const d = require("./where.js").reference().dis, one = s => s.toUpperCase().replace(/ 0+(?=[0-9A-F])/, " "); dis = (a, b) => one(d(a, b)); } catch (e) { console.log("обратный ассемблер не найден, пункт 1 пропущен"); }
 if (dis) {
   const L = []; for (const o of ["SKIP", "ATR", "SBM", "ATBP", "ADD", "ADDC", "COMA", "EXBLA", "TAL", "TB", "TC", "TAM", "TIS", "PTW", "TA0", "TABL", "TW", "DTW", "COMCN", "PDTW", "WR", "WS", "INCB", "IDIV", "RC", "SC", "RMF", "SMF", "KTA", "RBM", "DECB", "COMCB", "CEND", "DTA"]) L.push([o, o]);
   for (const o of ["RM", "SM", "EXC", "EXCI", "LDA", "EXCD", "TM"]) for (let i = 0; i < 4; i++) L.push([`${o} ${i}`, `${o} ${i}`]);
@@ -32,7 +32,7 @@ K = 3 + 2*2
       LAX K
       AT  a
       EXC 0
-      CALL two            ; вернётся с пропуском
+      CALL two            ; возврат с пропуском
       TR  bad
       GO  far
 bad:  CEND
@@ -61,10 +61,21 @@ z:    TR  z
 }
 
 /* 4. ошибки */
-const E = [["  LXA 5", /не знаю команды LXA.*LAX/], ["  LAX 16", /от 0 до 15/], ["  LAX", /нужен аргумент/], ["  TR nowhere", /нет такой метки/], ["  AT nocell", /нет такой ячейки/], ["  LB 1.4", /LB не дотягивается/], ["  TM 4", /от 0 до 3/], ["  ATR 3", /нет аргумента/], ["  LAX Q+1", /нет такой постоянной/], ["  RTN", /возвращаться некуда/],
-  ["  SKIP", /а дальше ничего нет/], ["  TM 1\n  LBL 1.4\n  CEND", /пропустится только первый/], ["  ADX 1\n  GO start", /пропустится только первый/], ["x: SKIP\nx: TR x", /уже есть в строке/], [" SKIP\n".repeat(63) + " TR start", /63 места/], ["  CALL s\n  CEND\n.part s fast\n  GO start", /портит адрес возврата/], ["  CALL s\n  CEND\n.part s fast\n  CALL s", /портит адрес возврата|один адрес возврата/],
-  ["  CALL s\n  CEND\n.part s fast\n  RTNS", /пропустится только первый/], ["  TR o\n.part o\n  CEND", /TR не выходит из своего куска/], [".cell a 1.4\n.cell b 1.4\n CEND", /уже занята/], [".cell a 1.D\n CEND", /банк\.цифра/], [".cell a 4.4\n.cell b 6.4\n CEND", /уже занята/], ["  COUNT 16\n CEND", /от 0 до 15/], ["  LBL 6.5\n CEND", /за IDIV/], ["  TM 1\n  IDIV\n  CEND", /когда IDIV пропущен/], ["  LAX (2\n CEND", /скобки/], ["  AT 1.4\n  TRS o\n  CEND\n.part o\n  RTN", /TRS без SSR/]];
-for (const [t, want] of E) { const r = assemble(S + t + "\n"), m = report(r); ok(!r.ok && want.test(m), `на «${t.slice(0, 40).replace(/\n/g, " | ")}» он сказал: ${m || "ничего"}`); }
-{ const r = assemble(S + "  LAX 1\n  LAX 2\n  CEND\n  SKIP\n"); ok(r.ok && /LAX сразу после LAX/.test(report(r)) && /сюда программа не приходит/.test(report(r)), "предупреждения: " + report(r)); }
+const E = [["  LXA 5", /неизвестная команда LXA.*LAX/], ["  LAX 16", /от 0 до 15/], ["  LAX", /не указан аргумент/], ["  TR nowhere", /метка не описана/], ["  AT nocell", /ячейка не описана/], ["  LB 1.4", /недоступна команде LB/], ["  TM 4", /от 0 до 3/], ["  ATR 3", /нет аргумента/], ["  LAX Q+1", /постоянная не описана/], ["  RTN", /адреса возврата нет/],
+  ["  SKIP", /в конце куска требуется переход/], ["  TM 1\n  LBL 1.4\n  CEND", /будет пропущен только первый/], ["  ADX 1\n  GO start", /будет пропущен только первый/], ["x: SKIP\nx: TR x", /уже описана в строке/], [" SKIP\n".repeat(63) + " TR start", /63 места/], ["  CALL s\n  CEND\n.part s fast\n  GO start", /портит адрес возврата/], ["  CALL s\n  CEND\n.part s fast\n  CALL s", /портит адрес возврата|один адрес возврата/],
+  ["  CALL s\n  CEND\n.part s fast\n  RTNS", /будет пропущен только первый/], ["  TR o\n.part o\n  CEND", /TR не выходит из своего куска/], [".cell a 1.4\n.cell b 1.4\n CEND", /уже занята/], [".cell a 1.D\n CEND", /банк\.цифра/], [".cell a 4.4\n.cell b 6.4\n CEND", /уже занята/], ["  COUNT 16\n CEND", /от 0 до 15/], ["  LBL 6.5\n CEND", /как IDIV/], ["  TM 1\n  IDIV\n  CEND", /когда IDIV пропущен/], ["  LAX (2\n CEND", /скобки/], ["  AT 1.4\n  TRS o\n  CEND\n.part o\n  RTN", /TRS без SSR/],
+  ["  LAX 2 $ 3\n  CEND", /выражение не разобрано/], ["  LAX 2+\n  CEND", /выражение не закончено/], ["  LAX 2 3\n  CEND", /лишнее в выражении: 3/], ["K = 1\nK = 2\n  CEND", /постоянная K уже описана/], [".cell a 1.4\n.cell a 1.6\n  CEND", /ячейка a уже описана/], ["  CEND\n.part", /не указано имя куска/], ["  CEND\n.part p page=31\n  CEND", /страницы 31 не существует/],
+  ["  CEND\n.part p slow\n  CEND", /неизвестное слово «slow»/], ["  CEND\n.part start\n  CEND", /имя start уже занято/], ["  CEND\n.part p\n.org\n  CEND", /\.org допускается только/], [".cel a 1.4\n  CEND", /неизвестное указание \.cel.*\.cell/], ["  GO s\n.part s fast\n  RTN", /GO на страницу 16/], ["  CALL s\n  CEND\n.part s hi\n  RTN", /CALL в другую половину/],
+  ["  CEND\n.part p", /кусок p пуст/], ["  CEND\n.part p page=15\n.org\n  CEND", /два куска с \.org/], ["  CEND\n.part p page=15\n" + " SKIP\n".repeat(61) + "  CEND", /не помещается на страницу 15/], ["  GO p0\n" + Array.from({ length: 17 }, (_, i) => `.part p${i}\n${" SKIP\n".repeat(60)} GO p${(i + 1) % 17}\n`).join(""), /нет места/], ["  LBL 1.D\n  CEND", /строк D, E, F/], ["  AT 6.5\n  CEND", /как IDIV/],
+  ["  CALL s\n  CEND\n.part s fast\n  JS t\n.part t page=5\n  RTN", /недоступна команде JS/], ["  CALL s\n  CEND\n.part s fast\n  JS u\n.part t page=17\n  SKIP\nu: RTN", /JS ведёт только на места 00-0F/], ["  CALL s\n  CEND\n.part s fast\n  TRS s", /только один адрес возврата/], ["  TM 1\n  TR start", /выводит за конец куска/], ["  TR e\ne:", /метка e стоит в конце куска start/], ["  GO e\n.part p\n  SKIP\ne:\n.part q\n  CEND", /метка e стоит в конце куска p/]];
+const shown = [], take = r => { [...r.errors, ...r.warnings].forEach(e => shown.push(e.msg)); return report(r); };
+for (const [t, want] of E) { const r = assemble(S + t + "\n"), m = take(r); ok(!r.ok && want.test(m), `на «${t.slice(0, 40).replace(/\n/g, " | ")}» выдано: ${m || "ничего"}`); }
+for (const [t, want] of [["  SKIP" + S + "  CEND\n", /команда стоит до первого куска/], ["x:" + S + "  CEND\n", /метка x стоит до первого куска/]]) { const r = assemble(t), m = take(r); ok(!r.ok && want.test(m), "до первого куска выдано: " + m); }
+{ const r = assemble(S + "  LAX 1\n  LAX 2\n  CEND\n  SKIP\n"), m = take(r); ok(r.ok && /LAX сразу после LAX/.test(m) && /это место недостижимо/.test(m), "предупреждения: " + m); }
+{ const r = assemble(".part a page=0\n.org\n  CEND\n"), m = take(r); ok(r.ok && /нет куска «page=15»/.test(m), "предупреждение о начале: " + m); }
+/* все сообщения из текста asm.js: строка или шаблон сразу после err(…, warn(…, once(… или throw.  Подстановка ${…} может быть любой */
+{ const src = fs.readFileSync(path.join(__dirname, "asm.js"), "utf8"), list = [];
+  for (const m of src.matchAll(/(?:\b(?:err|warn|once)\((?:[^()`";]|\([^()`"]*\))*,\s*|\bthrow )([`"])/g)) { let i = m.index + m[0].length, re = "", depth = 0; for (; depth || src[i] !== m[1]; i++) { if (depth) { if (src[i] === "{") depth++; else if (src[i] === "}" && !--depth) re += "[^]*"; } else if (m[1] === "`" && src.startsWith("${", i)) { depth = 1; i++; } else re += src[i].replace(/[.*+?^$()[\]{}|\\]/g, "\\$&"); } list.push(re); }
+  list.push(/const IDIV65 = "([^"]*)"/.exec(src)[1].replace(/[.*+?^$()[\]{}|\\]/g, "\\$&")); const never = list.filter(re => !shown.some(s => new RegExp("^" + re + "$").test(s))); ok(list.length > 40 && !never.length, `сообщений в asm.js ${list.length}, ни разу не выданы: ${never.join(" | ")}`); console.log(`сообщений в asm.js ${list.length}, примерами вызваны ${list.length - never.length}`); }
 { const r = assemble(S + "  ADX 10\n  LBL 1.4\n  ADX! 1\n  LBL 1.4\n  CEND\n"); ok(r.ok, "ADX 10 и ADX! не пропускают: " + report(r)); }
-console.log(bad ? `проверок ${n}, не прошло ${bad}` : `ассемблер: все ${n} проверок прошли`); process.exit(bad ? 1 : 0);
+console.log(bad ? `проверок ${n}, не прошло ${bad}` : `ассемблер: пройдены все проверки, ${n}`); process.exit(bad ? 1 : 0);
