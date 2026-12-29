@@ -9,6 +9,13 @@
 >
 > [Источники ошибок, оценка их числа и ненадёжные участки](docs/limits.md)
 
+> [!IMPORTANT]
+> **Программа в модели не оригинальная.** Она называется «Волк и яйца», написана для проекта с нуля и не содержит кода Nintendo. Заводская программа «Ну, погоди!» побайтно совпадает с программой Nintendo Mickey Mouse, права на исходную программу принадлежат Nintendo. Ни на странице модели, ни в репозитории заводская программа не опубликована. Проект не связан с Nintendo и не одобрен ею.
+>
+> По обращению правообладателя спорные материалы будут исправлены или удалены. [Права и лицензии](docs/rights.md)
+>
+> *The program in the model was written from scratch for this project and contains no Nintendo code. The factory program is not published here. This project is not affiliated with Nintendo.*
+
 [![Модель кристалла в браузере](docs/img/page.jpg)](https://fedor655.github.io/kb1013vk1-2/)
 
 *[English version](README.en.md)*

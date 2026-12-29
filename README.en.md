@@ -9,6 +9,11 @@ The KB1013VK1-2 (КБ1013ВК1-2) is a Soviet single-chip microcomputer of the f
 >
 > [Sources of errors, an estimate of their number and the less reliable areas](docs/limits.md) (in Russian)
 
+> [!IMPORTANT]
+> **The program in the model is not the original one.** It is called "Wolf and eggs" («Волк и яйца»), was written from scratch for this project and contains no Nintendo code. The factory program of "Nu, pogodi!" is identical, byte for byte, to that of Nintendo's Mickey Mouse, and the rights in the original program belong to Nintendo. The factory program is published neither on the page of the model nor in the repository. The project is not affiliated with Nintendo and is not endorsed by it.
+>
+> At the request of a rights holder, disputed materials will be corrected or removed. [Rights and licences](docs/rights.md) (in Russian)
+
 [![Model of the die in the browser](docs/img/page.jpg)](https://fedor655.github.io/kb1013vk1-2/)
 
 *[Русская версия](README.md)*

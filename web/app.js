@@ -204,6 +204,7 @@ function launch(head) {
    Known checksums are those of MAME (hh_sm510.cpp); the second value: do the figures of this glass fit the game */
 const SUMS = { cb820c32: ["«Ну, погоди!» (ИМ-02)", 1], "553e2b09": ["«Разведчики космоса» (ИМ-13)", 1], bd27781d: ["«Тайны океана» (ИМ-03)", 0], "2806ab39": ["«Весёлый повар» (ИМ-04)", 0], f4c53ef0: ["«Космический мост» (ИМ-09)", 0] };
 const crc32 = a => { let c = -1; for (const v of a) { c ^= v; for (let k = 0; k < 8; k++) c = c >>> 1 ^ (c & 1 ? 0xedb88320 : 0); } return ((c ^ -1) >>> 0).toString(16).padStart(8, "0"); };
+function ownNote(head) { if ($("own")) $("own").hidden = head !== WHOLE; }          // the notice at the top of the page speaks of the program of the project, not of a program from a file
 function aboutFile(a, name) { const c = crc32(a), k = SUMS[c]; return { title: k ? k[0] : name || "программа из файла", note: `Программа открыта из файла и сохранена только в этом браузере: при следующем открытии страницы она запустится автоматически. CRC32 ${c.toUpperCase()}${k ? ", сумма совпала с известной по MAME" : ""}.${k && !k[1] ? " У этой игры другое табло, поэтому фигуры на табло не соответствуют её рисунку." : ""}` }; }
 async function openProgram(file) {
   const say = t => { $("prog-note").textContent = t; }; if (file.size < 0x740 || file.size > 0x1000) { say(`В файле ${num(file.size)} ${plural(file.size, "байт", "байта", "байт")}, а память кристалла вмещает 1 856. Нужен файл такой длины.`); return; } let a; try { a = new Uint8Array(await file.arrayBuffer()); } catch (_) { say("Файл прочитать не удалось."); return; }
@@ -211,7 +212,7 @@ async function openProgram(file) {
   a = a.slice(0, 0x740); kept.set("kb-rom", btoa(String.fromCharCode(...a))); kept.set("kb-rom-name", file.name); run(withProgram(WHOLE, a), aboutFile(a, file.name));
 }
 async function run(head, about) {
-  notesOf(about.notes || {}); $("prog-name").textContent = about.title; $("prog-note").textContent = about.note || ""; $("prog-back").hidden = head === WHOLE; while (held.length) press(held[0], false); if (!launch(head)) return; setPace("run");
+  notesOf(about.notes || {}); $("prog-name").textContent = about.title; $("prog-note").textContent = about.note || ""; $("prog-back").hidden = head === WHOLE; ownNote(head); while (held.length) press(held[0], false); if (!launch(head)) return; setPace("run");
   if (snd) { const old = snd; snd = null; try { (await old).ac.close(); } catch (_) { } if (sound) soundOn(true); }
 }
 const OP = (o, p) => {
@@ -284,6 +285,6 @@ $("proof").innerHTML = window.PROOF || "";
 $("prog-file").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) openProgram(f); }; $("prog-open").onclick = () => $("prog-file").click(); $("prog-back").onclick = () => { kept.set("kb-rom", null); kept.set("kb-rom-name", null); run(WHOLE, PG); };
 addEventListener("dragover", e => { if ([...e.dataTransfer.types].includes("Files")) { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; } }); addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if (f) { e.preventDefault(); openProgram(f); } });
 let first = WHOLE, about = PG; try { const a = kept.get("kb-rom"), v = a && new Uint8Array(b64(a)); if (v && v.length === 0x740) { first = withProgram(WHOLE, v); about = aboutFile(v, kept.get("kb-rom-name")); } } catch (_) { }
-notesOf(about.notes || {}); $("prog-name").textContent = about.title || "программа"; $("prog-note").textContent = about.note || ""; $("prog-back").hidden = first === WHOLE; launch(first); fromAddress(); if (document.hidden) W.postMessage({ t: "mode", mode: { kind: "step" } });
+notesOf(about.notes || {}); $("prog-name").textContent = about.title || "программа"; $("prog-note").textContent = about.note || ""; $("prog-back").hidden = first === WHOLE; ownNote(first); launch(first); fromAddress(); if (document.hidden) W.postMessage({ t: "mode", mode: { kind: "step" } });
 window.live = { get state() { return S; }, view, setPace, setMode, goSpot, dress, tiles, get mode() { return lay.mode; }, press, snap, mend, broken, get sound() { return snd; }, get glass() { return glass; }, openProgram, get head() { return CH; } };
 })();

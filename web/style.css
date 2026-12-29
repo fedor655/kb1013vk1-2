@@ -16,7 +16,8 @@ button:hover { border-color: #5a4f6e; } button:active { transform: translateY(1p
 #side > * { flex: none; }
 header h1 { margin: 0; font: 600 23px/1.15 var(--label); letter-spacing: .2px; text-wrap: balance; }
 header p { margin: 6px 0 0; color: var(--muted); }
-header .warn { margin-top: 11px; padding: 8px 12px 9px; border-left: 4px solid var(--one); border-radius: 9px; background: #ffc66d17; font-size: 13px; } .warn a { color: var(--one); white-space: nowrap; }
+header .warn { margin-top: 9px; padding: 6px 12px 7px; border-left: 4px solid var(--one); border-radius: 9px; background: #ffc66d17; font-size: 13px; } .warn a { color: var(--one); white-space: nowrap; }
+#own { border-left-color: #8eb4ff; background: #8eb4ff1c; } #own b { color: #c9dbff; } #own a { color: #a9c6ff; } #own span { display: block; margin-top: 2px; opacity: .85; }
 
 /* the handheld after a photo of a real one: grey plastic, a silver plate, the raised frame, the glass sunk in a black well */
 .device { background: linear-gradient(#c3c8c8, var(--rim) 5%, var(--rim) 90%, #8d9494 96%, var(--rim-dark)); border-radius: 11px; padding: 9px 7px 15px; box-shadow: inset 0 1px 0 #ffffff8c, inset 0 -2px 3px #0005, 0 12px 28px #0009; container-type: inline-size; }
