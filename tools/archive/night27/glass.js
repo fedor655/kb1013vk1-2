@@ -1,0 +1,7 @@
+// when is the glass dark?   W and W' are filled with ones, then different settings, then sleep
+const { load, HEAD } = require("./lab.js"), { RING } = require("./gen.js"), io0 = HEAD; (async () => {
+  const fill = [0x2f, ...Array(9).fill(0x63), 0x5c];
+  for (const [t, set] of [["nothing", []], ["ATBP 1", [0x21, 3]], ["ATBP 0", [0x20, 3]], ["ATBP 9", [0x29, 3]], ["ATBP d", [0x2d, 3]], ["ATBP 5", [0x25, 3]], ["ATBP 3", [0x23, 3]], ["ATBP 1, COMCN", [0x21, 3, 0x60]], ["COMCN", [0x60]], ["COMCN, ATBP 1", [0x60, 0x21, 3]], ["COMCN, COMCN", [0x60, 0x60]], ["COMCN, ATBP 0", [0x60, 0x20, 3]]]) {
+    const rom = new Uint8Array(0x740); for (let p = 0; p < 29; p++) rom[p << 6 | 63] = 0x80; [0x68, 0x66, 0x5f, 0x00, 0x68, 0x00, 0x65, 0x58, 0x00, ...fill, ...set, 0x5e, 0x00].forEach((v, i) => { rom[15 << 6 | RING[i]] = v; }); const c = await load({ rom, ram: Array(65).fill(5) }), io = c.io; let at = -1, v = null; const vis = new Set(); for (let i = 0; i < 1500; i++) { c.run(1); if (at < 0 && c.x.get(io[13]) && c.x.get(io[14])) at = i; if (at >= 0 && i === at + 50) c.lcd(); if (at >= 0 && i > at + 50) vis.add([8, 9, 10, 11].map(k => c.x.get(io[k])).join("")); if (at >= 0 && i === at + 562) { v = c.lcd(); break; } }
+    const n = f => v.slice(f, f + 36).filter(q => q > .5).length; console.log(t.padEnd(16), "lit: H1", n(0), "H2", n(36), "of 36; cn on the chip", c.x.get(2953), "states of the common electrodes", [...vis].join(" "), "slept", c.x.get(io[13]));
+  } })();

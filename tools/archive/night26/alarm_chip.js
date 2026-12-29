@@ -1,0 +1,11 @@
+// the alarm on the transistors, with the program model beside them cycle by cycle
+const fs = require("fs"), P = "D:/kb1013vk1-2/live/"; global.window = global; for (const f of ["netlist", "rom", "names"]) require(P + `data/${f}.js`); const { Chip } = require(P + "chip.js"), { Check } = require(P + "ref.js");
+const BTN = { time: [1, 1], gameb: [1, 2], gamea: [1, 4], alarm: [1, 8], rd: [0, 1], ru: [0, 2], ld: [0, 4], lu: [0, 8] }, SEG = []; for (const k in window.NAMES.seg) { const [, h, o, b] = /^H(\d)\.o(\d)\.(\d)$/.exec(k); SEG[(h - 1) * 36 + o * 4 + +b] = window.NAMES.seg[k]; }
+(async () => {
+  const c = await Chip.create(window.CHIP, fs.readFileSync(P + "core.wasm")), x = c.x; c.power(); const k = new Check(c, new Uint8Array(Buffer.from(window.ROM, "base64"))), rows = [0, 0]; let i = 0, bad = null, last = "", n = 0; const t0 = Date.now(), log = (...a) => console.log(((i / 16384).toFixed(2) + " s").padStart(9), ...a);
+  const pic = () => { const v = c.lcd(), s = []; for (let q = 0; q < 72; q++) if (v[q] > .5) s.push(SEG[q]); return s; }, hare = s => s.filter(q => /заяц|зайца|колок/.test(q)).join(", "); let flips = 0, p = 0, first = 0, lastf = 0;
+  const run = m => { for (let e = i + m; i < e && !bad; i++) { x.step_cycle(); bad = k.cycle(rows[0], rows[1]); const q = x.get(c.io[2]); if (q !== p) { p = q; if (i - lastf > 200) { first = i; flips = 0; } flips++; lastf = i; } if (i % 512 === 511) { const h = hare(pic()); if (h !== last) { n++; if (n < 26) log(h || "(нет)"); last = h; } } } };
+  const tap = b => { n = 99; const [r, m] = BTN[b]; rows[r] |= m; x.rows(...rows); run(3000); rows[r] &= ~m; x.rows(...rows); run(4000); log("нажата кнопка", b, "|", pic().filter(q => !/цифра/.test(q)).join(", ")); };
+  run(20000); log("включение, горит", pic().length); for (const q of ["time", "alarm", "ru", ...Array(12).fill("lu"), "time"]) tap(q); last = "-"; n = 0; run(1010000); if (flips) log("звук: переключений пищалки в последнем писке", flips, "за", lastf - first, "тактов");
+  log("сверка", k.state, "команд", k.n, "память", k.mem, "экран", k.disp, "звуков", k.sounds, "смен картинки зайца", n, bad ? JSON.stringify(bad) : "расхождений нет", Math.round(i / (Date.now() - t0) * 1000), "тактов/с");
+})();

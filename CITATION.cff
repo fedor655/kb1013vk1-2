@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Если пользуетесь схемой или данными, сошлитесь на проект и на автора снимков. Программы — MIT, модель процессора — BSD-3-Clause, данные, рисунки и тексты — CC BY 4.0 (стекло и корпус игры — CC BY-SA 4.0), подробности в docs/rights.md."
+title: "KB1013VK1-2 at transistor level"
+abstract: "Soviet 4-bit microcontroller KB1013VK1-2, read from die photographs by an AI and run transistor by transistor. Not compared with a real chip; mistakes are very likely."
+type: software
+authors:
+  - name: "Lisin YT"
+    website: "https://www.youtube.com/@lisinyt"
+  - name: "fedor655"
+    website: "https://github.com/fedor655"
+repository-code: "https://github.com/fedor655/kb1013vk1-2"
+url: "https://fedor655.github.io/kb1013vk1-2/"
+date-released: "2026-12-29"

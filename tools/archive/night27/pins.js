@@ -1,0 +1,5 @@
+// how late do TAL and TB see their pins?   the pins change by lot in every cycle, a program full of TAL and TB runs, and every possible delay is counted
+const { load, HEAD, ALPHA, BETA } = require("./lab.js"), { RING, rng } = require("./gen.js"), g = HEAD.reg; (async () => {
+  for (const [t, op, net] of [["TAL", 0x50, ALPHA], ["TB", 0x51, BETA], ["TAL, other pin", 0x50, BETA], ["TB, other pin", 0x51, ALPHA]]) {
+    const rom = new Uint8Array(0x740); for (let p = 0; p < 29; p++) rom[p << 6 | 63] = 0x80; [0x68, 0x66, 0x5f, 0x00, 0x68, 0x00].forEach((v, i) => { rom[15 << 6 | RING[i]] = v; }); for (let i = 6; i < 63; i++) rom[15 << 6 | RING[i]] = i % 3 ? 0x00 : op; const c = await load({ rom, ram: Array(65).fill(5) }), r = rng(op), H = [], ok = Array(8).fill(0), no = Array(8).fill(0); let n = 0, was = 0; for (let i = 0; i < 1500; i++) { const v = r(2); H.unshift(v); c.x.drive(net, v); c.run(1); c.refresh(); if (i > 300 && was === op) { n++; const s = c.val[g.skp]; for (let d = 0; d < 8; d++) s === H[d] ? ok[d]++ : no[d]++; } was = c.ir(); } console.log(t.padEnd(16), "tests", n, "agrees with the pin 0, 1, 2 .. cycles before:", ok.join(" "));
+  } })();

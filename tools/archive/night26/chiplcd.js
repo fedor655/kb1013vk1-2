@@ -1,0 +1,14 @@
+// the page's own path: the transistor core, the same LCD windows (>= 512 cycles) and thresholds as app.js; quick presses; how often does a lit egg go dark for a moment
+const fs = require("fs"), P = "D:/kb1013vk1-2/live/"; global.window = global; require(P + "data/netlist.js"); const { Chip } = require(P + "chip.js");
+const LANE = { lu: ["H2.o3.0", "H1.o3.0", "H1.o3.1", "H2.o3.1", "H2.o3.2"], ld: ["H1.o3.2", "H1.o3.3", "H2.o3.3", "H2.o2.0", "H1.o2.0"], ru: ["H2.o7.0", "H2.o8.3", "H1.o8.3", "H1.o8.2", "H2.o8.2"], rd: ["H1.o8.1", "H2.o8.1", "H1.o8.0", "H2.o8.0", "H2.o0.3"] };
+const ix = id => { const [, h, o, b] = /^H(\d)\.o(\d)\.(\d)$/.exec(id); return (h - 1) * 36 + o * 4 + +b; }, all = Object.values(LANE).flat().map(ix);
+const BTN = { time: [1, 1], gameb: [1, 2], gamea: [1, 4], alarm: [1, 8], rd: [0, 1], ru: [0, 2], ld: [0, 4], lu: [0, 8] };
+(async () => {
+  const c = await Chip.create(window.CHIP, fs.readFileSync(P + "core.wasm")); c.power(); const rows = [0, 0], key = (k, on) => { const [r, b] = BTN[k]; rows[r] = on ? rows[r] | b : rows[r] & ~b; c.x.rows(rows[0], rows[1]); };
+  c.run(12000); key("time", 1); c.run(2500); key("time", 0); c.run(6000); key("gamea", 1); c.run(3300); key("gamea", 0); c.run(2000); c.lcd();
+  let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff; const quick = process.argv[2] !== "still"; let next = 0, held = null, t = 0, hist = []; const keys = ["lu", "ld", "ru", "rd"], N = +process.argv[3] || 400000, W = +process.argv[4] || 512; let last = 0;
+  const t0 = Date.now(); while (t < N) { if (quick && t >= next) { if (held) { key(held, 0); held = null; next = t + 400 + rnd() * 900 | 0; } else { held = keys[rnd() * 4 | 0]; key(held, 1); next = t + 600 + rnd() * 1800 | 0; } } const m = Math.min(16, Math.max(1, quick ? next - t : 16)); c.run(m); t += m; if (t - last >= W) { hist.push([t, Array.from(c.lcd())]); last = t; } }
+  let dips = 0, deep = 0, list = [], lit = 0; for (let f = 1; f < hist.length - 1; f++) for (const i of all) { const a = hist[f - 1][1][i], v = hist[f][1][i], b = hist[f + 1][1][i]; if (v > .7) lit++; if (a > .7 && b > .7 && v <= .7) { dips++; if (v <= .3) deep++; list.push([hist[f][0], i, +v.toFixed(2)]); } }
+  let ghost = 0, gl = []; for (let f = 1; f < hist.length - 1; f++) for (const i of all) { const a = hist[f - 1][1][i], v = hist[f][1][i], b = hist[f + 1][1][i]; if (a < .3 && b < .3 && v >= .3) { ghost++; gl.push([hist[f][0], i, +v.toFixed(2)]); } }
+  console.log(quick ? "quick presses" : "no presses", "window", W, "frames", hist.length, "game seconds", (N / 16384).toFixed(0), "| lit egg-frames", lit, "| an egg goes pale for one frame", dips, "of them fully dark", deep, "| a dark egg flashes", ghost, "|", Math.round(N / (Date.now() - t0)), "k cycles/s"); console.log(JSON.stringify(list.slice(0, 14)), JSON.stringify(gl.slice(0, 10)));
+})();

@@ -1,0 +1,8 @@
+// which pair of strips of the ROM array belongs to which bit of which page: found by comparing the masks of the netlist with the known program
+const fs = require("fs"), P = require("path").resolve(__dirname, "../../..").replace(/\\/g, "/") + "/"; globalThis.window = globalThis; eval(fs.readFileSync(P + "live/data/netlist.js", "utf8")); eval(fs.readFileSync(P + "live/data/rom.js", "utf8"));
+const { Chip, b64, unpack } = require(P + "live/chip.js"), H = window.CHIP, D = unpack(H); console.log("pairs", H.np, "keys", Object.keys(window).filter(k => /rom/i.test(k)));
+const rom = new Uint8Array(b64(window.ROM.data || window.ROM)); console.log("program bytes", rom.length);
+const map = [], used = new Set(); let amb = 0, none = 0;
+for (let p = 0; p < H.np; p++) { const lo = D.rm[2 * p], hi = D.rm[2 * p + 1], bit = r => (r < 32 ? lo >>> r : hi >>> (r - 32)) & 1, f = []; for (let g = 0; g < 8; g++) for (let pg = 0; pg < 29; pg++) { let ok = 1; for (let r = 0; r < 63 && ok; r++) if (bit(r) !== (rom[pg << 6 | r] >> g & 1)) ok = 0; if (ok) f.push([g, pg]); } if (f.length !== 1) { f.length ? amb++ : none++; console.log("pair", p, "fits", JSON.stringify(f), "row 63:", bit(63)); } map.push(f); f.forEach(q => used.add(q.join())); }
+console.log("without a place", none, "ambiguous", amb, "columns found", used.size, "of", 29 * 8, "row 63 ones", Array.from({ length: H.np }, (_, p) => D.rm[2 * p + 1] >>> 31).reduce((a, b) => a + b, 0)); const miss = []; for (let g = 0; g < 8; g++) for (let pg = 0; pg < 29; pg++) if (!used.has(g + "," + pg)) miss.push([g, pg]); console.log("columns without a pair", JSON.stringify(miss));
+fs.writeFileSync("rommap.json", JSON.stringify(map));

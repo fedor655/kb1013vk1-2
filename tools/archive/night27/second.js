@@ -1,0 +1,6 @@
+// which wires tell the chip that the next byte is not a command but the second half of LBL or 5E?   wires that are 1 (or 0) exactly while such a byte is being taken
+const { load, Exam, SM5X, HEAD, D0 } = require("./lab.js"), { make } = require("./gen.js"); (async () => {
+  for (const when of ["first byte in the register", "second byte in the register", "one cycle later"]) { let hit = null, miss = null, n1 = 0, n0 = 0; for (let s = 1; s <= 6; s++) { const p = make(s, { undo: 60, Model: SM5X }), c = await load(p), e = new Exam(c, p.rom, p.K); e.pins = p.pins; e.full = false; if (!hit) { hit = [new Int32Array(c.n), new Int32Array(c.n)]; miss = [new Int32Array(c.n), new Int32Array(c.n)]; } let h = [0, 0, 0];
+    for (let i = 0; i < p.cyc + 100; i++) { if (e.step()) break; if (e.state !== "ok" || e.n < 5) continue; h.unshift(e.exp.length === 1 ? 1 : 0); const on = when[0] === "f" ? h[0] : when[0] === "s" ? h[1] : h[2]; c.refresh(); const H = on ? hit : miss; on ? n1++ : n0++; for (let w = 0; w < c.n; w++) H[c.val[w]][w]++; } }
+  const L = []; for (let w = 0; w < hit[0].length; w++) { const a = hit[1][w] / n1, b = miss[1][w] / n0; if (Math.abs(a - b) > .93) L.push([w, a.toFixed(2), b.toFixed(2)]); } console.log(when, "| moments", n1, "others", n0, "| wires (level then, level otherwise):", L.map(q => q.join(" ")).join("; ")); }
+})();

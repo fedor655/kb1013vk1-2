@@ -1,0 +1,756 @@
+[
+{
+"x": 2945.0,
+"y": 1396.0,
+"type": "p",
+"g": 170,
+"to": 95,
+"win": [
+306,
+6,
+1836
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 4174.5,
+"y": 1392.0,
+"type": "p",
+"g": 229,
+"to": 95,
+"win": [
+103,
+6,
+618
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 4332.0,
+"y": 1392.0,
+"type": "p",
+"g": 229,
+"to": 95,
+"win": [
+160,
+6,
+960
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 5448.5,
+"y": 1353.0,
+"type": "p",
+"g": 312,
+"to": 95,
+"win": [
+273,
+6,
+1638
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 1947.8,
+"y": 1481.0,
+"type": "p",
+"g": 727,
+"to": 95,
+"win": [
+6,
+152,
+912
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2000.0,
+"y": 1481.0,
+"type": "p",
+"g": 196,
+"to": 95,
+"win": [
+6,
+152,
+912
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2026.0,
+"y": 1481.0,
+"type": "p",
+"g": 194,
+"to": 95,
+"win": [
+6,
+152,
+912
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 1917.4,
+"y": 2075.5,
+"type": "p",
+"g": 671,
+"to": 95,
+"win": [
+6,
+171,
+1026
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 1947.0,
+"y": 2075.5,
+"type": "p",
+"g": 131,
+"to": 95,
+"win": [
+6,
+171,
+1026
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 1972.2,
+"y": 2075.5,
+"type": "p",
+"g": 683,
+"to": 95,
+"win": [
+6,
+171,
+1026
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 1996.5,
+"y": 2075.5,
+"type": "p",
+"g": 727,
+"to": 95,
+"win": [
+6,
+171,
+1026
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 1917.0,
+"y": 2658.5,
+"type": "p",
+"g": 671,
+"to": 95,
+"win": [
+6,
+145,
+870
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 1943.0,
+"y": 2658.5,
+"type": "p",
+"g": 717,
+"to": 95,
+"win": [
+6,
+145,
+870
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 1969.0,
+"y": 2658.5,
+"type": "p",
+"g": 683,
+"to": 95,
+"win": [
+6,
+145,
+870
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 1996.0,
+"y": 2658.5,
+"type": "p",
+"g": 727,
+"to": 95,
+"win": [
+6,
+145,
+870
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2022.0,
+"y": 2658.5,
+"type": "p",
+"g": 730,
+"to": 95,
+"win": [
+6,
+145,
+870
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2136.5,
+"y": 2811.0,
+"type": "p",
+"g": 1072,
+"to": 95,
+"win": [
+83,
+238,
+19754
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2139.5,
+"y": 3043.5,
+"type": "p",
+"g": 1096,
+"to": 95,
+"win": [
+79,
+187,
+14773
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2103.0,
+"y": 3292.5,
+"type": "p",
+"g": 1096,
+"to": 95,
+"win": [
+6,
+311,
+1866
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2153.0,
+"y": 3349.5,
+"type": "p",
+"g": 1744,
+"to": 95,
+"win": [
+58,
+365,
+21170
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 1912.0,
+"y": 3073.5,
+"type": "p",
+"g": 1072,
+"to": 95,
+"win": [
+6,
+107,
+642
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 1941.0,
+"y": 3073.5,
+"type": "p",
+"g": 717,
+"to": 95,
+"win": [
+6,
+107,
+642
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 1967.0,
+"y": 3073.5,
+"type": "p",
+"g": 683,
+"to": 95,
+"win": [
+6,
+107,
+642
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 1994.0,
+"y": 3073.5,
+"type": "p",
+"g": 730,
+"to": 95,
+"win": [
+6,
+107,
+642
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2049.0,
+"y": 3073.5,
+"type": "p",
+"g": 1051,
+"to": 95,
+"win": [
+6,
+107,
+642
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 1948.0,
+"y": 4118.5,
+"type": "p",
+"g": 1096,
+"to": 95,
+"win": [
+6,
+67,
+402
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 1966.0,
+"y": 4118.5,
+"type": "p",
+"g": 1744,
+"to": 95,
+"win": [
+6,
+67,
+402
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2067.5,
+"y": 4115.0,
+"type": "p",
+"g": 1787,
+"to": 95,
+"win": [
+155,
+80,
+12400
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 1913.0,
+"y": 4215.0,
+"type": "p",
+"g": 1072,
+"to": 95,
+"win": [
+6,
+56,
+336
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2075.0,
+"y": 4263.0,
+"type": "p",
+"g": 1787,
+"to": 95,
+"win": [
+120,
+34,
+4080
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2055.5,
+"y": 4300.5,
+"type": "p",
+"g": 1744,
+"to": 95,
+"win": [
+77,
+5,
+385
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2044.5,
+"y": 4323.5,
+"type": "p",
+"g": 1096,
+"to": 95,
+"win": [
+55,
+5,
+275
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2158.0,
+"y": 4290.0,
+"type": "p",
+"g": 1151,
+"to": 95,
+"win": [
+6,
+88,
+528
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2182.0,
+"y": 4290.0,
+"type": "p",
+"g": 1152,
+"to": 95,
+"win": [
+6,
+88,
+528
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2206.0,
+"y": 4290.0,
+"type": "p",
+"g": 1153,
+"to": 95,
+"win": [
+6,
+88,
+528
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2230.0,
+"y": 4290.0,
+"type": "p",
+"g": 1154,
+"to": 95,
+"win": [
+6,
+88,
+528
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2018.0,
+"y": 4627.5,
+"type": "p",
+"g": 2715,
+"to": 95,
+"win": [
+6,
+151,
+906
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2038.0,
+"y": 4627.5,
+"type": "p",
+"g": 1072,
+"to": 95,
+"win": [
+6,
+151,
+906
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2025.5,
+"y": 4879.5,
+"type": "p",
+"g": 2715,
+"to": 95,
+"win": [
+29,
+165,
+4785
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2007.6,
+"y": 5238.0,
+"type": "p",
+"g": 2518,
+"to": 95,
+"win": [
+6,
+122,
+732
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2034.0,
+"y": 5255.5,
+"type": "p",
+"g": 2504,
+"to": 95,
+"win": [
+6,
+157,
+942
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2008.6,
+"y": 5528.0,
+"type": "p",
+"g": 2518,
+"to": 95,
+"win": [
+6,
+118,
+708
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2045.7,
+"y": 5498.5,
+"type": "p",
+"g": 2504,
+"to": 95,
+"win": [
+6,
+119,
+714
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2073.0,
+"y": 5481.0,
+"type": "p",
+"g": 2715,
+"to": 95,
+"win": [
+6,
+116,
+696
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2108.6,
+"y": 5676.5,
+"type": "p",
+"g": 1151,
+"to": 95,
+"win": [
+6,
+71,
+426
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2007.6,
+"y": 5847.5,
+"type": "p",
+"g": 2557,
+"to": 95,
+"win": [
+6,
+91,
+546
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2031.0,
+"y": 5870.5,
+"type": "p",
+"g": 2518,
+"to": 95,
+"win": [
+6,
+137,
+822
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2156.0,
+"y": 5972.0,
+"type": "p",
+"g": 1153,
+"to": 95,
+"win": [
+6,
+156,
+936
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2101.0,
+"y": 6172.5,
+"type": "p",
+"g": 1152,
+"to": 95,
+"win": [
+6,
+191,
+1146
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2101.0,
+"y": 6304.0,
+"type": "p",
+"g": 1152,
+"to": 95,
+"win": [
+6,
+46,
+276
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2127.6,
+"y": 6208.0,
+"type": "p",
+"g": 1153,
+"to": 95,
+"win": [
+6,
+242,
+1452
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2178.0,
+"y": 6218.5,
+"type": "p",
+"g": 1154,
+"to": 95,
+"win": [
+6,
+221,
+1326
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2031.0,
+"y": 6525.0,
+"type": "p",
+"g": 2518,
+"to": 95,
+"win": [
+6,
+80,
+480
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2061.0,
+"y": 6515.0,
+"type": "p",
+"g": 1152,
+"to": 95,
+"win": [
+6,
+148,
+888
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2089.5,
+"y": 6515.0,
+"type": "p",
+"g": 1153,
+"to": 95,
+"win": [
+6,
+148,
+888
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2133.0,
+"y": 6515.0,
+"type": "p",
+"g": 1154,
+"to": 95,
+"win": [
+6,
+148,
+888
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 2005.7,
+"y": 6758.0,
+"type": "p",
+"g": 1154,
+"to": 95,
+"win": [
+6,
+138,
+828
+],
+"note": "load capacitor, night28"
+},
+{
+"x": 6512.0,
+"y": 3330.0,
+"type": "p",
+"g": 1523,
+"to": 95,
+"win": [
+22,
+6,
+132
+],
+"note": "load capacitor, night28"
+}
+]

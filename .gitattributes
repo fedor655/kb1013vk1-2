@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.bin binary
+*.wasm binary
+*.jpg binary
+web/data/** linguist-generated
+netlist/** linguist-generated
+tools/archive/** linguist-vendored
+docs/** linguist-documentation

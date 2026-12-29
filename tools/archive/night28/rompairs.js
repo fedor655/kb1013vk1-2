@@ -1,0 +1,3 @@
+// rompairs.js : which pair of strips of the program memory carries which bit of which page, as net numbers -> chip/rom_pairs.json
+const fs = require("fs"), P = require("path").resolve(__dirname, "../../..").replace(/\\/g, "/") + "/"; globalThis.window = globalThis; eval(fs.readFileSync(P + "tools/dbg/night27/netn/data/netlist_usual.js", "utf8")); const { unpack } = require(P + "live/chip.js"), D = unpack(window.CHIP), M = JSON.parse(fs.readFileSync("../night27/rommap.json"));
+const out = M.map((m, p) => { const a = D.netid[D.ra[p]], b = D.netid[D.rb[p]]; return [Math.min(a, b), Math.max(a, b), m[0][0], m[0][1]]; }); console.log(out.length, new Set(out.map(q => q[2] + "/" + q[3])).size, out.slice(0, 3)); fs.writeFileSync(P + "chip/rom_pairs.json", JSON.stringify(out));

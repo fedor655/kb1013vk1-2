@@ -1,0 +1,15 @@
+// NETDIR=mnet TESTNET=1 node readout.js : the whole program is read out of the chip through its pads only, the way the factory did it.
+// T at 0: the chip takes commands from eight pads -> it is sent to the wanted page.  Then T back to 1 and the second service pad at 0: the chip executes nothing any more, walks through the page and shows every byte on the same eight pads
+const L = require("./lab.js"), { HEAD, RAW, NID, TPAD, tr } = L, { chip, PAD2 } = require("./dump.js"), { PADS, bitOf } = require("./tmode.js"), { RING } = require("./gen.js"), fs = require("fs"), { b64 } = require(L.P + "live/chip.js"); const pads = Array(8); for (const p in PADS) pads[bitOf[p]] = NID.get(+p);
+(async () => {
+  const head = { ...HEAD, data: RAW }, A = await chip(head, [TPAD, PAD2, ...pads]), B = await chip(head, [TPAD, PAD2]); const io = HEAD, r3 = i => A.io[i];
+  B.x.drive(TPAD, 1); B.x.drive(PAD2, 0); A.x.drive(PAD2, 1); A.x.drive(TPAD, 0); A.x.settle(200000); A.refresh(); A.first = A.val.slice(); const got = new Uint8Array(0x740); let cycles = 0;
+  for (let page = 0; page < 29; page++) {
+    for (const w of pads) A.x.drive(w, 1); A.x.drive(PAD2, 1); A.power(); const cmd = [0x00, ...(page > 15 ? [0x6d] : []), 0x70 | page & 15, 0x80]; let k = 0, started = 0;                // SKIP, (COMCB), SSR page, TR 00
+    for (let i = 0; i < 400 && k < cmd.length; i++) { A.refresh(); if (!started && A.addr() !== 0x3c0) started = 1; const v = started || A.x.get(HEAD.reg.rst) ? cmd[k] : 0; for (let q = 0; q < 4; q++) { if (q === 1) for (let b = 0; b < 8; b++) A.x.drive(pads[b], 1 - (v >> b & 1)); A.quarter(); } if (A.x.get(HEAD.reg.rst)) { A.refresh(); if (A.ir() === v && v === cmd[k]) k++; } cycles++; }
+    for (let i = 0; i < 2; i++) { for (let q = 0; q < 4; q++) { if (q === 1) { for (let b = 0; b < 8; b++) A.x.drive(pads[b], 1); if (!i) A.x.drive(PAD2, 0); } A.quarter(); } cycles++; }          // two more SKIPs; the second pad goes to 0 first, so that nothing is executed while T comes back to 1
+    A.refresh(); const at = A.addr(); B.val.set(A.val); B.val[TPAD] = 1; B.val[PAD2] = 0; B.x.set_all(); B.x.phase(0); B.x.settle(200000); let a = at & 63; if (at >> 6 !== page) { console.log("page", page, "is not reached, the chip stands at", at.toString(16)); continue; }
+    for (let i = 0; i < 64; i++) { B.run(1); cycles++; let v = 0; for (let b = 0; b < 8; b++) v |= B.x.get(pads[b]) << b; got[page << 6 | a] = v; a = RING[(RING.indexOf(a) + 1) % 63]; }
+  }
+  globalThis.window = globalThis; eval(fs.readFileSync(L.P + "live/data/rom.js", "utf8")); const rom = new Uint8Array(b64(window.ROM.data || window.ROM)); let same = 0, bad = []; for (let p = 0; p < 29; p++) for (const a of RING) { const q = p << 6 | a; if (rom[q] === got[q]) same++; else bad.push(q); } console.log("read through the pads:", same, "of", 29 * 63, "bytes agree with the program seen on the photos;", bad.length ? "different at " + bad.slice(0, 12).map(q => q.toString(16)).join(" ") : "none differs", "| cycles", cycles, "=", (cycles / 16384).toFixed(2), "s of a real chip");
+})();

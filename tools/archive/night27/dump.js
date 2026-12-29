@@ -1,0 +1,9 @@
+// NETDIR=mnet node dump.js : the second service input (pad 3021 of the page's netlist) held at 0: what do the pads of the display show?
+const L = require("./lab.js"), { HEAD, D0, headFor, RAW, fold, WASM, tr, TEST } = L, { Chip } = require(L.P + "live/chip.js"), { make, rng, RING } = require("./gen.js"), { unpack } = require(L.P + "live/chip.js"); const PAD2 = tr(3021), io = Array.from(D0.io), pads = io.slice(15), name = i => `o${i >> 2}.${i & 3}`;
+async function chip(head, extra) { const c = new Chip(); c.head = head; c.d = unpack(head); c.d.vss = Uint32Array.from([...c.d.vss, L.ALPHA, L.BETA, ...extra]); const m = await WebAssembly.instantiate(WASM, {}); c.x = (m.instance || m).exports; c.build(); return c; }
+module.exports = { chip, PAD2, pads, name };
+if (require.main === module) (async () => {
+  const p = make(7, { undo: 60 }), rom = p.rom, c = await chip(headFor(rom), [PAD2]); c.x.drive(PAD2, 1); c.x.settle(200000); c.refresh(); c.first = c.val.slice(); c.power(); c.run(8171 + 40); c.refresh(); if (require.main !== module) return; console.log("normal work: address", c.addr().toString(16)); c.x.drive(PAD2, 0); c.run(4); const ok = pads.map(() => Array(8).fill(0).map(() => [0, 0])), way = []; let n = 0; let irok = 0, last = c.addr();
+  for (let i = 0; i < 400; i++) { c.run(1); c.refresh(); const a = c.addr(), ir = c.ir(); if (rom[fold(last)] === ir) irok++; last = a; n++; if (i < 12) way.push(`${a.toString(16)}:${ir.toString(16).padStart(2, "0")}`); pads.forEach((w, k) => { for (let b = 0; b < 8; b++) if (c.val[w] === (ir >> b & 1)) ok[k][b][0]++; else ok[k][b][1]++; }); }
+  console.log("second input at 0:", way.join(" "), "| the register shows the byte of the address before:", irok, "of", n); pads.forEach((w, k) => { ok[k].forEach(([s, d], b) => { if (s === n || d === n) console.log(`pad ${name(k)} is always ${s === n ? "equal to" : "the opposite of"} bit ${b} of the command register`); }); });
+})();

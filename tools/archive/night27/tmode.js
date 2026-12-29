@@ -1,0 +1,10 @@
+// the factory test mode: the pad T is held at 0, commands come through eight pads of the display instead of the program memory.  TESTNET=1 node tmode.js
+const L = require("./lab.js"), { HEAD, D0, create, NID, TNET, TPAD, headFor, RAW, fold } = L, { RING, make, rng } = require("./gen.js"); const DATA = [566, 0, 562, 605, 573, 575, 0, 0];
+const PADS = { 2503: 566, 2712: 562, 2777: 573, 2537: 605, 2749: 575, 3095: 570, 3097: 551, 3108: 554 };                       // pad -> wire of the instruction register (numbers of the netlist file)
+const ir = HEAD.reg.ir, bitOf = {}; for (const p in PADS) { const n = NID.get(PADS[p]), b = ir.indexOf(n); bitOf[p] = b; } const seg = p => { const i = Array.from(D0.io).indexOf(NID.get(+p)); return i < 0 ? "?" : `o${(i - 15) >> 2}.${(i - 15) & 3}`; };
+module.exports = { PADS, bitOf, seg };
+if (require.main === module) (async () => {
+  console.log("pads and the bits of the command they carry:", Object.keys(PADS).map(p => `${seg(p)} -> bit ${bitOf[p]}`).join(", ")); const pads = Array(8); for (const p in PADS) pads[bitOf[p]] = NID.get(+p); console.log("pads by bit", pads.map((n, b) => n === undefined ? "none for bit " + b : n).join(" "));
+  const c = await create({ ...HEAD, data: RAW }, pads); console.log("test mode: T", c.x.get(TPAD), "TEST", c.x.get(TNET)); c.power(); const ext = new Uint8Array(0x740); for (let p = 0; p < 29; p++) for (let i = 0; i < 63; i++) ext[p << 6 | RING[i]] = 0; [0x68, 0x66, 0x5f, 0x23, 0x67, 0x2a, 0x35, 0x01, 0x6d, 0x75, 0x90].forEach((v, i) => { ext[15 << 6 | RING[i]] = v; }); [0x25, 0x0a, 0x10].forEach((v, i) => { ext[0x540 | RING[RING.indexOf(0x10) + i]] = v; });
+  for (const Q of [0, 1, 2, 3]) { c.power(); let a = 0x3c0; const out = []; for (let i = 0; i < 9000 && out.length < 14; i++) { const v = ext[fold(a)]; for (let q = 0; q < 4; q++) { if (q === Q) for (let b = 0; b < 8; b++) c.x.drive(pads[b], 1 - (v >> b & 1)); c.quarter(); } c.refresh(); a = c.addr(); if (a !== 0x3c0) out.push(`${a.toString(16)}:${c.ir().toString(16).padStart(2, "0")} A${c.acc().toString(16)}`); } console.log("byte changes at the beginning of quarter", Q, ":", out.join("  ")); }
+})();

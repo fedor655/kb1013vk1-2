@@ -1,0 +1,1720 @@
+{
+ "cross": [
+  [
+   5873,
+   956,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   7670,
+   2377,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   8985,
+   2322,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   6554,
+   2934,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   6554,
+   2892,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   2117,
+   3808,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   2117,
+   3853,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   2117,
+   3762,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   2118,
+   3671,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   1957,
+   4466,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   2408,
+   4223,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   9095,
+   4544,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   1614,
+   5041,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   1956,
+   5096,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   7604,
+   5496,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   7648,
+   5496,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   7694,
+   5496,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   7740,
+   5496,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   8695,
+   5007,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   1952,
+   5726,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   1953,
+   5663,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   1951,
+   6294,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   7616,
+   6335,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   7616,
+   6290,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   7617,
+   6244,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   7617,
+   6198,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   8322,
+   6448,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   6794,
+   6522,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   6932,
+   6524,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ],
+  [
+   7616,
+   6596,
+   4,
+   "23 Dec: strip bend / crossing read as a contact"
+  ]
+ ],
+ "drop_transistors": [
+  [
+   7920,
+   749,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   6918,
+   800,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   3494,
+   3156,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   9101,
+   2896,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   9202,
+   2995,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   9340,
+   2996,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   9180,
+   4621,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   7528,
+   5030,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   8952,
+   4814,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   9094,
+   6292,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   1156,
+   6763,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   3840,
+   6754,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   2666,
+   7070,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   3294,
+   7073,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   3294.5,
+   7050.5,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   3360.5,
+   7050.5,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   6565,
+   7072,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   9159,
+   7054,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   9235,
+   7056,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   2046,
+   428,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   895,
+   6860,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   3235,
+   2980.5,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   4618,
+   4664,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   4822,
+   4664,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   5073,
+   4666,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   4982,
+   4688,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   5550,
+   4668,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   7065,
+   5148.5,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   7064.5,
+   5239,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   7060.5,
+   6423,
+   3,
+   "23 Dec: no window of its own (square between contacts / windows)"
+  ],
+  [
+   3633.5,
+   3405,
+   3,
+   "23 Dec: contact read as a gate"
+  ],
+  [
+   3744,
+   3758,
+   3,
+   "23 Dec: contact read as a gate"
+  ],
+  [
+   4062,
+   4430,
+   3,
+   "23 Dec: contact read as a gate"
+  ],
+  [
+   6014,
+   6820,
+   3,
+   "23 Dec: contact read as a gate"
+  ],
+  [
+   3530.6,
+   6922,
+   3,
+   "23 Dec: contact read as a gate"
+  ],
+  [
+   4246,
+   3486,
+   3,
+   "23 Dec: contact read as a gate"
+  ],
+  [
+   1875,
+   1181,
+   3,
+   "23 Dec: wrong type / axis, added again"
+  ],
+  [
+   1873.5,
+   1454,
+   3,
+   "23 Dec: wrong type / axis, added again"
+  ],
+  [
+   1864,
+   4104,
+   3,
+   "23 Dec: wrong type / axis, added again"
+  ],
+  [
+   1804.5,
+   1582,
+   3,
+   "23 Dec: wrong type / axis, added again"
+  ],
+  [
+   1804.5,
+   1636.5,
+   3,
+   "23 Dec: wrong type / axis, added again"
+  ],
+  [
+   2664.0,
+   2829.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   2842.5,
+   2830.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   2664.0,
+   2835.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   2772.5,
+   2894.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   2772.5,
+   2930.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   3056.0,
+   2831.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   3056.0,
+   2837.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   3342.5,
+   2853.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   3055.5,
+   2892.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   3343.0,
+   2893.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   3591.0,
+   2912.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   3626.5,
+   2912.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   3056.0,
+   2917.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   3447.5,
+   2936.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   3234.5,
+   2938.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   3734.5,
+   2937.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   4624.0,
+   2837.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   4624.0,
+   2843.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   4232.0,
+   2855.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   4410.5,
+   2861.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   4519.0,
+   2879.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   4231.5,
+   2879.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   4732.5,
+   2902.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   4231.5,
+   2920.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   4911.0,
+   2923.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   4732.5,
+   2944.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   5979.0,
+   2859.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   5303.5,
+   2861.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   5800.0,
+   2863.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   5978.5,
+   2865.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   5124.5,
+   2885.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   5303.5,
+   2901.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   5303.0,
+   2926.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   5800.0,
+   2928.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   5908.5,
+   2943.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   5194.5,
+   2946.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   5695.0,
+   2945.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   5908.0,
+   2949.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   5978.5,
+   2949.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   6087.0,
+   2843.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   6301.0,
+   2844.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   6087.5,
+   2849.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   6192.0,
+   2888.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   6479.5,
+   2893.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   6370.5,
+   2903.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   6087.0,
+   2905.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   6192.5,
+   2928.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   6087.0,
+   2929.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   6301.0,
+   2944.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   6370.5,
+   2945.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   2984.5,
+   2915.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   3089.5,
+   2892.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   3089.5,
+   2917.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   3342.5,
+   2918.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   4519.5,
+   2837.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   5016.0,
+   2839.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   4911.0,
+   2882.5,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   6479.5,
+   2845.0,
+   3,
+   "23 Dec: square between two windows of the RAM decoder row, no window"
+  ],
+  [
+   2984.5,
+   2915,
+   3,
+   "23 Dec: end of a window (ear) read as a gate"
+  ],
+  [
+   3089.5,
+   2892.5,
+   3,
+   "23 Dec: end of a window (ear) read as a gate"
+  ],
+  [
+   3089.5,
+   2917.5,
+   3,
+   "23 Dec: end of a window (ear) read as a gate"
+  ],
+  [
+   2432,
+   920,
+   3,
+   "23 Dec: the device sits on the strip beside the real window"
+  ],
+  [
+   2452,
+   919,
+   3,
+   "23 Dec: the device sits on the strip beside the real window"
+  ],
+  [
+   3017,
+   922,
+   3,
+   "23 Dec: the device sits on the strip beside the real window"
+  ],
+  [
+   5308,
+   932,
+   3,
+   "23 Dec: the device sits on the strip beside the real window"
+  ],
+  [
+   5356,
+   932,
+   3,
+   "23 Dec: the device sits on the strip beside the real window"
+  ],
+  [
+   5302,
+   1090,
+   3,
+   "23 Dec: the device sits on the strip beside the real window"
+  ],
+  [
+   5360,
+   1090,
+   3,
+   "23 Dec: the device sits on the strip beside the real window"
+  ],
+  [
+   2983,
+   1082,
+   3,
+   "23 Dec: the device sits on the strip beside the real window"
+  ],
+  [
+   1768,
+   6465.5,
+   3,
+   "23 Dec: ear of the window (1768,6457)"
+  ],
+  [
+   5758,
+   6770,
+   3,
+   "23 Dec: between two contact squares"
+  ],
+  [
+   7218,
+   6944,
+   3,
+   "23 Dec: between two contact squares"
+  ],
+  [
+   2710,
+   1147.5,
+   3,
+   "23 Dec: wrong axis, added again"
+  ],
+  [
+   1752,
+   3373,
+   3,
+   "23 Dec: wrong axis, added again"
+  ],
+  [
+   4583.5,
+   4662.5,
+   3,
+   "23 Dec: wrong axis, added again"
+  ],
+  [
+   7071.5,
+   5159.5,
+   3,
+   "23 Dec: wrong axis, added again"
+  ],
+  [
+   7072,
+   5296.5,
+   3,
+   "23 Dec: wrong axis, added again"
+  ],
+  [
+   7071,
+   5318.5,
+   3,
+   "23 Dec: wrong axis, added again"
+  ],
+  [
+   7071,
+   5341.5,
+   3,
+   "23 Dec: wrong axis, added again"
+  ],
+  [
+   7071,
+   5364.5,
+   3,
+   "23 Dec: wrong axis, added again"
+  ],
+  [
+   7070.5,
+   5592.5,
+   3,
+   "23 Dec: wrong axis, added again"
+  ],
+  [
+   7068.5,
+   6116,
+   3,
+   "23 Dec: wrong axis, added again"
+  ]
+ ],
+ "retype": [
+  [
+   2894,
+   918.5,
+   3,
+   "n",
+   "23 Dec: lies in olive n+ strips"
+  ],
+  [
+   6074.5,
+   1026,
+   3,
+   "n",
+   "23 Dec: lies in olive n+ strips"
+  ],
+  [
+   7286.5,
+   1213,
+   3,
+   "n",
+   "23 Dec: lies in olive n+ strips"
+  ],
+  [
+   8891,
+   1607,
+   3,
+   "n",
+   "23 Dec: lies in olive n+ strips"
+  ],
+  [
+   2352,
+   1901.5,
+   3,
+   "n",
+   "23 Dec: lies in olive n+ strips"
+  ],
+  [
+   2350.5,
+   2333.5,
+   3,
+   "n",
+   "23 Dec: lies in olive n+ strips"
+  ],
+  [
+   5965.5,
+   3077.5,
+   3,
+   "n",
+   "23 Dec: lies in olive n+ strips"
+  ],
+  [
+   1687,
+   4941,
+   3,
+   "n",
+   "23 Dec: lies in olive n+ strips"
+  ],
+  [
+   1685.5,
+   5572,
+   3,
+   "n",
+   "23 Dec: lies in olive n+ strips"
+  ],
+  [
+   1682.5,
+   6202,
+   3,
+   "n",
+   "23 Dec: lies in olive n+ strips"
+  ],
+  [
+   1846,
+   6834.5,
+   3,
+   "n",
+   "23 Dec: lies in olive n+ strips"
+  ]
+ ],
+ "add_transistors": [
+  {
+   "x": 1875,
+   "y": 1181,
+   "type": "n",
+   "orient": "v",
+   "g": [
+    "M",
+    1875,
+    1182
+   ],
+   "s": [
+    "H",
+    1870,
+    1171
+   ],
+   "d": [
+    "H",
+    1870,
+    1191
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 1873.5,
+   "y": 1454,
+   "type": "n",
+   "orient": "v",
+   "g": [
+    "M",
+    1874,
+    1454
+   ],
+   "s": [
+    "H",
+    1868,
+    1444
+   ],
+   "d": [
+    "H",
+    1868,
+    1464
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 1864,
+   "y": 4104,
+   "type": "n",
+   "orient": "v",
+   "g": [
+    "M",
+    1864,
+    4105
+   ],
+   "s": [
+    "S",
+    1860,
+    4095
+   ],
+   "d": [
+    "S",
+    1859,
+    4114
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 1804.5,
+   "y": 1582,
+   "type": "p",
+   "orient": "h",
+   "g": [
+    "M",
+    1805,
+    1582
+   ],
+   "s": [
+    "S",
+    1785,
+    1582
+   ],
+   "d": [
+    "S",
+    1814,
+    1582
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 1804.5,
+   "y": 1636.5,
+   "type": "p",
+   "orient": "h",
+   "g": [
+    "M",
+    1805,
+    1637
+   ],
+   "s": [
+    "S",
+    1785,
+    1637
+   ],
+   "d": [
+    "S",
+    1816,
+    1637
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 1962.5,
+   "y": 4455.5,
+   "type": "p",
+   "orient": "v",
+   "g": [
+    "M",
+    1962,
+    4456
+   ],
+   "s": [
+    "S",
+    1958,
+    4444
+   ],
+   "d": [
+    "S",
+    1960,
+    4467
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 1956.5,
+   "y": 6304.5,
+   "type": "p",
+   "orient": "v",
+   "g": [
+    "M",
+    1956,
+    6304
+   ],
+   "s": [
+    "S",
+    1955,
+    6294
+   ],
+   "d": [
+    "S",
+    1955,
+    6316
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 2710,
+   "y": 1147.5,
+   "type": "p",
+   "orient": "v",
+   "g": [
+    "M",
+    2710,
+    1148
+   ],
+   "s": [
+    "S",
+    2706,
+    1130
+   ],
+   "d": [
+    "S",
+    2709,
+    1167
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 1752,
+   "y": 3373,
+   "type": "p",
+   "orient": "h",
+   "g": [
+    "M",
+    1752,
+    3373
+   ],
+   "s": [
+    "S",
+    1735,
+    3368
+   ],
+   "d": [
+    "S",
+    1768,
+    3372
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 4583.5,
+   "y": 4662.5,
+   "type": "p",
+   "orient": "v",
+   "g": [
+    "M",
+    4584,
+    4663
+   ],
+   "s": [
+    "S",
+    4584,
+    4651
+   ],
+   "d": [
+    "S",
+    4584,
+    4682
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 7071.5,
+   "y": 5159.5,
+   "type": "p",
+   "orient": "h",
+   "g": [
+    "M",
+    7072,
+    5160
+   ],
+   "s": [
+    "S",
+    7045,
+    5160
+   ],
+   "d": [
+    "M",
+    7088,
+    5160
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 7072,
+   "y": 5296.5,
+   "type": "p",
+   "orient": "h",
+   "g": [
+    "M",
+    7072,
+    5296
+   ],
+   "s": [
+    "S",
+    7045,
+    5296
+   ],
+   "d": [
+    "M",
+    7088,
+    5296
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 7071,
+   "y": 5318.5,
+   "type": "p",
+   "orient": "h",
+   "g": [
+    "M",
+    7072,
+    5318
+   ],
+   "s": [
+    "S",
+    7045,
+    5318
+   ],
+   "d": [
+    "M",
+    7088,
+    5318
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 7071,
+   "y": 5341.5,
+   "type": "p",
+   "orient": "h",
+   "g": [
+    "M",
+    7072,
+    5342
+   ],
+   "s": [
+    "S",
+    7045,
+    5342
+   ],
+   "d": [
+    "M",
+    7088,
+    5342
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 7071,
+   "y": 5364.5,
+   "type": "p",
+   "orient": "h",
+   "g": [
+    "M",
+    7072,
+    5364
+   ],
+   "s": [
+    "S",
+    7045,
+    5364
+   ],
+   "d": [
+    "M",
+    7088,
+    5364
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 7070.5,
+   "y": 5592.5,
+   "type": "p",
+   "orient": "h",
+   "g": [
+    "M",
+    7072,
+    5592
+   ],
+   "s": [
+    "S",
+    7045,
+    5592
+   ],
+   "d": [
+    "M",
+    7088,
+    5592
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 7068.5,
+   "y": 6116,
+   "type": "p",
+   "orient": "h",
+   "g": [
+    "M",
+    7069,
+    6093
+   ],
+   "s": [
+    "S",
+    7048,
+    6093
+   ],
+   "d": [
+    "M",
+    7088,
+    6116
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 2442.5,
+   "y": 917,
+   "type": "p",
+   "orient": "h",
+   "g": [
+    "M",
+    2443,
+    917
+   ],
+   "s": [
+    "S",
+    2433,
+    924
+   ],
+   "d": [
+    "S",
+    2453,
+    924
+   ],
+   "note": "23 Dec: read again from the photos"
+  },
+  {
+   "x": 5299,
+   "y": 929,
+   "type": "p",
+   "orient": "h",
+   "g": [
+    "M",
+    5299,
+    929
+   ],
+   "s": [
+    "S",
+    5289,
+    935
+   ],
+   "d": [
+    "S",
+    5308,
+    935
+   ],
+   "note": "23 Dec: read again from the photos"
+  }
+ ],
+ "caps": [
+  [
+   "box",
+   3100,
+   3402,
+   6860,
+   3428,
+   "p",
+   "23 Dec: graded capacitors on the decoder outputs under VDD, the strip runs through"
+  ],
+  [
+   "box",
+   2536,
+   3306,
+   6866,
+   3337,
+   "p",
+   "23 Dec: graded capacitors of the decoder outputs, one continuous p+ strip"
+  ],
+  [
+   "box",
+   8518,
+   5500,
+   8536,
+   6215,
+   "p",
+   "23 Dec: windows inside the strip x ~8527 (VSS at both ends): capacitors of the output lines"
+  ],
+  [
+   "box",
+   8658,
+   4990,
+   8674,
+   5345,
+   "p",
+   "23 Dec: windows inside the strip x ~8666: capacitors of the output lines"
+  ],
+  [
+   "pt",
+   1923.5,
+   4016.5,
+   3,
+   "23 Dec: window inside a strip under the VDD line (no ears): capacitor"
+  ],
+  [
+   "pt",
+   1946.5,
+   4016.5,
+   3,
+   "23 Dec: window inside a strip under the VDD line (no ears): capacitor"
+  ],
+  [
+   "pt",
+   1970,
+   4016.5,
+   3,
+   "23 Dec: window inside a strip under the VDD line (no ears): capacitor"
+  ],
+  [
+   "pt",
+   1989.5,
+   4731.5,
+   3,
+   "23 Dec: window inside a strip under the VDD line (no ears): capacitor"
+  ],
+  [
+   "pt",
+   1986.5,
+   5359,
+   3,
+   "23 Dec: window inside a strip under the VDD line (no ears): capacitor"
+  ],
+  [
+   "pt",
+   8435,
+   5511,
+   3,
+   "23 Dec: window inside a strip under the VDD line (no ears): capacitor"
+  ],
+  [
+   "pt",
+   8434,
+   5693,
+   3,
+   "23 Dec: window inside a strip under the VDD line (no ears): capacitor"
+  ],
+  [
+   "pt",
+   8432.5,
+   6216,
+   3,
+   "23 Dec: window inside a strip under the VDD line (no ears): capacitor"
+  ],
+  [
+   "pt",
+   8572.5,
+   5079,
+   3,
+   "23 Dec: window inside a strip under the VDD line (no ears): capacitor"
+  ],
+  [
+   "pt",
+   8572,
+   5352,
+   3,
+   "23 Dec: window inside a strip under the VDD line (no ears): capacitor"
+  ],
+  [
+   "pt",
+   2426.5,
+   3914,
+   3,
+   "23 Dec: long window at the edge of a p+ plate, field on the other side: capacitor of the line"
+  ],
+  [
+   "new",
+   2472,
+   3914,
+   "p",
+   [
+    "M",
+    2472,
+    3914
+   ],
+   [
+    "S",
+    2472,
+    3926
+   ],
+   "23 Dec: second plate of the same capacitor"
+  ]
+ ],
+ "drop_pieces": [
+  [
+   "D",
+   1813,
+   2565,
+   "23 Dec: false bridge between two lines"
+  ],
+  [
+   "D",
+   1845,
+   2599,
+   "23 Dec: false bridge between two lines"
+  ],
+  [
+   "D",
+   1931,
+   4454,
+   "23 Dec: false bridge between two lines"
+  ],
+  [
+   "D",
+   1944,
+   6305,
+   "23 Dec: false bridge between two lines"
+  ],
+  [
+   "D",
+   7534,
+   4985,
+   "23 Dec: false bridge between two lines"
+  ],
+  [
+   "D",
+   7923,
+   6197,
+   "23 Dec: false bridge between two lines"
+  ],
+  [
+   "D",
+   7856,
+   6202,
+   "23 Dec: false bridge between two lines"
+  ],
+  [
+   "D",
+   4018,
+   6733,
+   "23 Dec: false bridge between two lines"
+  ]
+ ],
+ "remove": [
+  [
+   "joins",
+   "\"M\", 4180, 3412, \"D\", 4180, 3421"
+  ],
+  [
+   "joins",
+   "\"M\", 3039, 1219, \"D\", 3039, 1222"
+  ],
+  [
+   "joins",
+   "\"D\", 8421, 5966, \"D\", 8446, 5966"
+  ]
+ ],
+ "joins": [
+  [
+   "M",
+   3634,
+   3405,
+   "S",
+   3634,
+   3390,
+   "23 Dec: contact (was read as a gate)"
+  ],
+  [
+   "M",
+   3744,
+   3758,
+   "S",
+   3744,
+   3742,
+   "23 Dec: contact (was read as a gate)"
+  ],
+  [
+   "M",
+   4062,
+   4430,
+   "S",
+   4062,
+   4412,
+   "23 Dec: contact (was read as a gate)"
+  ],
+  [
+   "M",
+   6014,
+   6820,
+   "S",
+   6014,
+   6800,
+   "23 Dec: contact (was read as a gate)"
+  ],
+  [
+   "M",
+   3530,
+   6922,
+   "S",
+   3530,
+   6903,
+   "23 Dec: contact (was read as a gate)"
+  ],
+  [
+   "M",
+   4247,
+   3486,
+   "S",
+   4247,
+   3470,
+   "23 Dec: contact (was read as a gate)"
+  ],
+  [
+   "M",
+   4247,
+   3486,
+   "S",
+   4247,
+   3502,
+   "23 Dec: contact (was read as a gate)"
+  ],
+  [
+   "M",
+   7695,
+   5831,
+   "M",
+   7695,
+   5866,
+   "23 Dec: one metal line"
+  ],
+  [
+   "M",
+   7615,
+   6487,
+   "M",
+   7640,
+   6488,
+   "23 Dec: one metal line"
+  ],
+  [
+   "M",
+   7611,
+   6555,
+   "M",
+   7645,
+   6556,
+   "23 Dec: one metal line"
+  ],
+  [
+   "D",
+   8421,
+   5966,
+   "S",
+   8446,
+   5966,
+   "23 Dec: strip under the capacitor"
+  ]
+ ]
+}

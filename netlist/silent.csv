@@ -1,0 +1,350 @@
+id,type,x,y,block,found
+0,p,1136,719,edge,photo
+688,n,6748,1425.5,div,photo
+689,p,6838.5,1426.5,div,photo
+690,p,6902,1437,div,photo
+795,p,7929,1366,control,photo
+817,p,7883,1456.5,control,photo
+827,n,8868,1060.5,edge,photo
+881,p,8145,1492.5,control,photo
+884,n,8912,1514,div,photo
+885,p,9003.5,1514.5,div,photo
+1022,p,2354,1638.5,ramrow,photo
+1023,p,2377,1639,ramrow,photo
+1024,p,2422.5,1639,ramrow,photo
+1025,p,2491,1639,ramrow,photo
+1026,p,2536,1639,ramrow,photo
+1027,p,2377,1661,ramrow,photo
+1029,p,2445,1661.5,ramrow,photo
+1030,p,2468,1662,ramrow,photo
+1031,p,2513,1662,ramrow,photo
+1043,p,2376,1821,ramrow,photo
+1044,p,2467,1821,ramrow,photo
+1045,p,2445,1821.5,ramrow,photo
+1048,p,2376,1844,ramrow,photo
+1049,p,2444,1844,ramrow,photo
+1051,p,2513,1844,ramrow,photo
+1064,p,2375.5,2026,ramrow,photo
+1069,p,2398,2048.5,ramrow,photo
+1070,p,2421,2048.5,ramrow,photo
+1071,p,2466,2048.5,ramrow,photo
+1072,p,2512,2048.5,ramrow,photo
+1086,p,2420,2230.5,ramrow,photo
+1087,p,2466,2230.5,ramrow,photo
+1089,p,2397.5,2231,ramrow,photo
+1090,p,2397.5,2252.5,ramrow,photo
+1092,p,2420,2253,ramrow,photo
+1094,p,2511,2253.5,ramrow,photo
+1107,p,2420,2389.5,ramrow,photo
+1108,p,2488,2390,ramrow,photo
+1111,p,2397,2412.5,ramrow,photo
+1112,p,2442,2412.5,ramrow,photo
+1113,p,2511,2412.5,ramrow,photo
+1114,p,2465,2413,ramrow,photo
+1133,p,6836,1617,div,photo
+1134,n,6747.5,1617.5,div,photo
+1135,p,6900,1627,div,photo
+1142,n,6679,1722.5,div,photo
+1161,n,6678,1913.5,div,photo
+1180,n,6677.5,2104,div,photo
+1219,n,6676,2486.5,div,photo
+1236,p,7928.5,1525,control,photo
+1263,p,7837,1706.5,control,photo
+1267,p,7973,1719.5,control,photo
+1269,p,7928,1730,control,photo
+1271,p,8064.5,1729.5,control,photo
+1345,p,7927,2049,control,photo
+1383,n,7630,2276,control,photo
+1384,n,7652.5,2276,control,photo
+1385,n,7766,2276.5,control,photo
+1386,n,7835,2276.5,control,photo
+1387,n,7721,2277,control,photo
+1388,n,7903,2277,control,photo
+1389,n,7948,2277,control,photo
+1390,n,7789,2277.5,control,photo
+1423,p,7879,2527,control,photo
+1424,p,7947.5,2527.5,control,photo
+1425,p,7992.5,2528,control,photo
+1464,n,8911.5,1695,div,photo
+1495,n,8910.5,1875,div,photo
+1542,p,8211,2095,control,photo
+1544,n,8912,2102.5,div,photo
+1571,n,8909,2235.5,div,photo
+1572,p,9002,2235.5,div,photo
+1616,p,8164,2538.5,control,photo
+1753,p,2396,2549,ramrow,photo
+1754,p,2533,2549,ramrow,photo
+1755,p,2442,2549.5,ramrow,photo
+1756,p,2464.5,2549.5,ramrow,photo
+1760,p,2487,2572,ramrow,photo
+1761,p,2510,2571.5,ramrow,photo
+1809,n,2451,3062.5,edge,photo
+1814,n,2405,3097,edge,photo
+1816,n,2404,3153,edge,photo
+1817,n,2426.5,3153,edge,photo
+1818,p,2427,3220.5,edge,photo
+2290,n,6675,2677,div,photo
+2318,n,6675,2867.5,div,photo
+2374,n,6674,3058.5,div,photo
+2405,n,7054,3264,edge,photo
+2441,p,7856,2560,control,photo
+2443,p,7925,2560,control,photo
+2467,p,7879,2696.5,control,photo
+2483,p,7855,2832.5,control,photo
+2485,p,7924,2833,control,photo
+2523,n,8057.5,3279,control,photo
+2570,p,8164,2561.5,control,photo
+2710,p,1496.5,3618.5,left,photo
+2909,p,2708.5,4201,decoder,photo
+2917,p,2709,4246,decoder,photo
+2924,p,2868,4292.5,decoder,photo
+2927,p,2708.5,4314.5,decoder,photo
+2937,p,2709,4359,decoder,photo
+2939,p,2844.5,4360,decoder,photo
+2945,p,2708.5,4384,decoder,photo
+2954,p,2708,4474,decoder,photo
+2959,p,2708,4519.5,decoder,photo
+3008,p,4005.5,4206.5,decoder,photo
+3020,p,4005.5,4251.5,decoder,photo
+3049,p,4005,4365,decoder,photo
+3150,p,4733.5,4254.5,decoder,photo
+3250,p,4732.5,4527.5,decoder,photo
+3284,p,6042.5,3907,alu,photo
+3339,p,5506.5,4349,decoder,photo
+3469,p,6439,4352.5,decoder,photo
+3539,p,7148,3615,edge,photo
+3564,n,7168.5,3685,edge,photo
+3565,n,7191,3685,edge,photo
+3566,n,7213.5,3685,edge,photo
+3567,n,7236.5,3685,edge,photo
+3568,n,7259.5,3685,edge,photo
+3569,n,7281.5,3685,edge,photo
+3570,n,7304.5,3685,edge,photo
+3571,n,7327.5,3685,edge,photo
+3572,n,7350.5,3685.5,edge,photo
+3573,n,7373.5,3686,edge,photo
+3574,n,7395.5,3685.5,edge,photo
+3575,n,7418.5,3686,control,photo
+3580,p,7739,3743,control,photo
+3598,p,7739,3811,control,photo
+3600,p,7830,3811.5,control,photo
+3601,p,7874.5,3811.5,control,photo
+3602,p,7920,3811.5,control,photo
+3603,p,7986.5,3811.5,control,photo
+3605,p,7760,3834,control,photo
+3607,p,7830,3834.5,control,photo
+3608,p,7874,3834.5,control,photo
+3609,p,7920,3834.5,control,photo
+3611,p,7578,3856,control,photo
+3614,p,7647,3857,control,photo
+3615,p,7714,3857,control,photo
+3616,p,7784,3857,control,photo
+3617,p,7830,3857.5,control,photo
+3618,p,7874,3857.5,control,photo
+3619,p,7920,3857.5,control,photo
+3620,p,7578,3878.5,control,photo
+3621,p,7623,3879,control,photo
+3622,p,7647,3879,control,photo
+3624,p,7759.5,3879.5,control,photo
+3625,p,7784,3880,control,photo
+3627,p,7875,3880,control,photo
+3628,p,7919.5,3880.5,control,photo
+3683,p,7849.5,4176,control,photo
+3685,p,7918.5,4176,control,photo
+3694,p,7918.5,4199.5,control,photo
+3703,p,7918,4290.5,control,photo
+3710,p,7849,4312.5,control,photo
+3712,p,7918,4312.5,control,photo
+3735,n,8766.5,3782.5,regs,photo
+3755,p,9108,4030,edge,photo
+3765,p,9107.5,4098.5,edge,photo
+3774,n,8765.5,4181,regs,photo
+3775,n,8765.5,4204,regs,photo
+3790,n,8764.5,4306,regs,photo
+3794,n,8765,4328.5,regs,photo
+3830,n,1455.5,4699,left,photo
+3973,n,2455.5,5048,rom,photo
+3974,n,2455.5,5071,rom,photo
+3975,n,2455.5,5094,rom,photo
+3976,p,2503,5095.5,rom,photo
+3977,n,2455,5117,rom,photo
+3978,n,2455,5139,rom,photo
+3979,n,2455,5162,rom,photo
+3980,n,2455,5185,rom,photo
+3981,n,2455,5208,rom,photo
+3982,n,2455,5230.5,rom,photo
+3983,n,2455,5253,rom,photo
+3984,n,2454.5,5276,rom,photo
+3985,n,2454.5,5299,rom,photo
+3986,n,2454.5,5321.5,rom,photo
+3987,n,2454.5,5344,rom,photo
+3988,n,2454.5,5367,rom,photo
+3989,n,2454.5,5390,rom,photo
+3990,n,2454,5413,rom,photo
+3991,n,2454,5435,rom,photo
+3992,n,2454,5458,rom,photo
+3993,n,2454,5481,rom,photo
+3994,n,2454,5503.5,rom,photo
+3995,n,2454,5526.5,rom,photo
+3996,n,2454,5549,rom,photo
+3997,n,2453.5,5572,rom,photo
+3998,p,2501,5573.5,rom,photo
+3999,n,2454,5595,rom,photo
+4271,n,8076.5,4861,lower,photo
+4275,p,7449,4993.5,lower,photo
+4276,n,7495,4996,lower,photo
+4285,p,7859,5087,lower,photo
+4303,p,7927,5133,lower,photo
+4316,p,7983.5,5224,lower,photo
+4325,n,7960,5384,lower,photo
+4353,p,8016.5,5589,lower,photo
+4354,p,8096,5589,lower,photo
+4368,n,8975,4630.5,edge,photo
+4369,n,9019.5,4631,edge,photo
+4370,p,9111,4631,edge,photo
+4381,n,8973,4779,clock,photo
+4382,p,9110.5,4779.5,clock,photo
+4383,p,8166.5,4781,lower,photo
+4388,n,8165.5,4849.5,lower,photo
+4398,n,8756.5,4920,clock,photo
+4444,n,8415,5386.5,lower,photo
+4448,p,8460,5534,lower,photo
+4449,p,8483,5534,lower,photo
+4450,n,8572.5,5534,clock,photo
+4451,n,8618,5534.5,clock,photo
+4452,p,8767.5,5533.5,clock,photo
+4455,p,8402.5,5556.5,lower,photo
+4456,n,8595.5,5557,clock,photo
+4457,n,8686,5557,clock,photo
+4464,p,9157.5,4630.5,edge,photo
+4466,p,9155.5,4779,clock,photo
+4607,n,2454,5617.5,rom,photo
+4608,n,2453.5,5640,rom,photo
+4609,n,2454,5663,rom,photo
+4610,n,2453.5,5686,rom,photo
+4611,n,2453,5708.5,rom,photo
+4612,n,2453,5731,rom,photo
+4613,n,2452.5,5754,rom,photo
+4614,p,2500,5755.5,rom,photo
+4615,n,2452.5,5777,rom,photo
+4616,p,2500.5,5778.5,rom,photo
+4617,n,2452.5,5799,rom,photo
+4618,n,2453,5822,rom,photo
+4619,n,2452.5,5845,rom,photo
+4620,p,2500.5,5846.5,rom,photo
+4621,n,2452.5,5868,rom,photo
+4622,n,2452.5,5890,rom,photo
+4623,n,2452.5,5913,rom,photo
+4624,n,2452.5,5936,rom,photo
+4625,p,2499.5,5937.5,rom,photo
+4626,n,2452.5,5959,rom,photo
+4627,n,2452.5,5981.5,rom,photo
+4628,n,2452.5,6004,rom,photo
+4629,n,2452,6027,rom,photo
+4630,n,2451.5,6049.5,rom,photo
+4631,p,2499.5,6051.5,rom,photo
+4632,n,2451.5,6072,rom,photo
+4633,p,2500,6074.5,rom,photo
+4634,n,2451.5,6095.5,rom,photo
+4635,n,2451.5,6118,rom,photo
+4636,n,2451.5,6141,rom,photo
+4637,p,2499,6142.5,rom,photo
+4638,n,2451.5,6163.5,rom,photo
+4639,p,2499,6165.5,rom,photo
+4640,n,2451.5,6186.5,rom,photo
+4641,n,2451.5,6209,rom,photo
+4642,n,2451.5,6232,rom,photo
+4643,p,2499,6233.5,rom,photo
+4644,n,2451.5,6255,rom,photo
+4645,n,2451.5,6277.5,rom,photo
+4646,n,2451.5,6300,rom,photo
+4647,p,2291.5,6307,edge,photo
+4648,n,2450.5,6323,rom,photo
+4649,n,2450.5,6346,rom,photo
+4650,p,2498,6347.5,rom,photo
+4651,n,2450.5,6368,rom,photo
+4652,n,2450.5,6391,rom,photo
+4653,n,2450.5,6414,rom,photo
+4654,n,2450.5,6437,rom,photo
+4931,p,7857,5849.5,lower,photo
+5002,n,7271.5,6102.5,lower,photo
+5007,p,7662,6201,lower,photo
+5009,p,7627.5,6202,lower,photo
+5012,n,7271,6218.5,lower,photo
+5022,n,7561,6338,lower,photo
+5025,n,7561,6384,lower,photo
+5026,p,7627,6383.5,lower,photo
+5032,p,7271,6456,lower,photo
+5035,p,7968,6511,lower,photo
+5132,n,8263,6444,lower,photo
+5134,p,8127,6511,lower,photo
+5135,p,8149.5,6511.5,lower,photo
+5136,p,8172.5,6511.5,lower,photo
+5139,p,8332,6512,lower,photo
+5214,p,3620.5,6797,edge,photo
+5220,n,3429.5,6855.5,edge,photo
+5243,n,6689,6962.5,outs,photo
+5254,p,7356,6941.5,lower,photo
+5268,p,8785,6732,clock,photo
+5271,p,9084,6774,clock,photo
+5274,p,9042,6787,clock,photo
+5280,p,8995,6801,clock,photo
+5282,p,8855.5,6820,clock,photo
+5348,p,8076,4780.5,lower,by hand
+5436,n,8508,4692.5,lower,by hand
+5442,n,6627,6915.5,outs,by hand
+5455,p,9003,1269.5,div,by hand
+5508,p,8073,5589,lower,by hand
+5509,p,8050,5589,lower,by hand
+5513,p,6509.5,6917,outs,by hand
+5546,n,7468,6942.5,lower,by hand
+5586,p,6538.5,2992.5,ramcol,by hand
+5609,n,9018.5,4779,clock,by hand
+5618,p,2292,6189.5,edge,by hand
+5619,p,7627,6338.5,lower,by hand
+5623,p,5087.5,3881,alu,by hand
+5624,p,5144.5,3881,alu,by hand
+5625,p,5486,3882.5,alu,by hand
+5626,p,5531,3883,alu,by hand
+5627,p,6395.5,3920.5,alu,by hand
+5628,p,6452.5,3921,alu,by hand
+5674,n,2450.5,6460,rom,by hand
+5780,p,6087.5,3908,alu,photo
+5792,p,1363,4711,left,photo
+5802,p,2500.5,5801.5,rom,photo
+5803,p,2499.5,5892.5,rom,photo
+5804,p,2499.5,5960.5,rom,photo
+5805,p,2499.5,5983.5,rom,photo
+5806,p,2499.5,6028.5,rom,photo
+5807,p,2498.5,6324.5,rom,photo
+14569,p,6576,1577.2,edge,template memory
+14571,p,6575.2,1697,edge,template memory
+14573,p,6575.2,1768,edge,template memory
+14575,p,6574.5,1887.9,edge,template memory
+14577,p,6574.5,1958.9,edge,template memory
+14579,p,6573.8,2078.7,edge,template memory
+14581,p,6573.8,2149.7,edge,template memory
+14583,p,6573,2269.5,edge,template memory
+14585,p,6573,2340.5,edge,template memory
+14587,p,6572.3,2460.3,edge,template memory
+14589,p,6572.3,2531.3,edge,template memory
+14591,p,6571.6,2651.1,edge,template memory
+14593,p,6571.6,2722.1,edge,template memory
+14685,n,6233,4443,decoder,template register
+15463,n,2696.3,6529.7,edge,template decoder
+15489,n,2904.9,6530.6,edge,template decoder
+16329,n,3222.2,6531.9,edge,template decoder
+16355,n,3430.8,6532.8,edge,template decoder
+17301,n,3748.2,6534.1,edge,template decoder
+17327,n,3956.8,6535,edge,template decoder
+18250,n,4274.1,6536.3,edge,template decoder
+18276,n,4482.7,6537.2,edge,template decoder
+19094,n,4800,6538.5,edge,template decoder
+19120,n,5008.6,6539.4,edge,template decoder
+19826,n,5325.9,6540.7,edge,template decoder
+19852,n,5534.6,6541.6,edge,template decoder
+20750,n,5851.9,6542.9,edge,template decoder
+20776,n,6060.5,6543.8,edge,template decoder
+21356,n,6377.8,6545.1,edge,template decoder
+21382,n,6586.4,6546,edge,template decoder
+21397,n,7538,6966,lower,by hand

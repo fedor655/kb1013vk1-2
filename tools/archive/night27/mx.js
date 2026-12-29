@@ -1,0 +1,4 @@
+const { go } = require("./digit.js"); (async () => {
+  await go("SMF COMCN COMCN", [0x69, 0x60, 0x60]); await go("COMCN SMF COMCN", [0x60, 0x69, 0x60]); await go("COMCN COMCN SMF", [0x60, 0x60, 0x69]); await go("SMF, SKIP", [0x69, 0, 0, 0]); await go("SMF COMCN SKIP COMCN", [0x69, 0x60, 0, 0x60]); await go("COMCN SMF SKIP COMCN SKIP", [0x60, 0x69, 0, 0x60, 0]);
+  await go("SMF, TW, PTW, WR, WS, PDTW", [0x69, 0x5c, 0x59, 0x62, 0x63, 0x61]); await go("SMF, LAX F, ATBP", [0x69, 0x2f, 0x03]); await go("SMF, LAX E, ATBP", [0x69, 0x2e, 0x03]);
+})();

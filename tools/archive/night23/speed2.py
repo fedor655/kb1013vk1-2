@@ -1,0 +1,1 @@
+import sys, ctypes, os; k = int(sys.argv[4]); h = ctypes.windll.kernel32; h.GetCurrentProcess.restype = ctypes.c_void_p; h.SetProcessAffinityMask.argtypes = [ctypes.c_void_p, ctypes.c_size_t]; h.SetProcessAffinityMask(h.GetCurrentProcess(), 1 << k); print("cpu", k, end=": "); sys.argv.pop(); exec(open("../t/speed.py").read())

@@ -1,0 +1,2 @@
+P="D:/kb1013vk1-2"; cd "$P/live/src" && rustc --edition 2021 --target wasm32-unknown-unknown -C opt-level=3 -C panic=abort -C lto=fat -C target-feature=+simd128,+bulk-memory --crate-type cdylib -o ../core.wasm core.rs 2>&1 | grep -E "^(error|warning)" -A 7 | head -40; cd .. && python -I -X utf8 -c "
+import base64; open('data/core.js', 'w', newline='\n').write('window.CORE=\"' + base64.b64encode(open('core.wasm', 'rb').read()).decode() + '\";\n')"; ls -la core.wasm | cut -c20-60

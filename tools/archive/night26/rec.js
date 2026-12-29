@@ -1,0 +1,10 @@
+// records what the piezo stage really puts out and sorts every sound by its rhythm in cycles of the chip
+window.REC = { on: false, a: [], n: 0 };
+(async () => { const s = await live.sound; if (!s) { REC.err = "no sound"; return; } const p = s.ac.createScriptProcessor(4096, 1, 1), z = s.ac.createGain(); z.gain.value = 0; s.node.connect(p); p.connect(z).connect(s.ac.destination); p.onaudioprocess = e => { if (REC.on) { REC.a.push(e.inputBuffer.getChannelData(0).slice()); REC.n += 4096; } }; REC.p = p; REC.kind = s.node.kind; REC.rate = s.ac.sampleRate; REC.on = true; })();
+window.RECSUM = () => {
+  REC.on = false; const o = new Float32Array(REC.n); let k = 0; for (const b of REC.a) { o.set(b, k); k += b.length; } const R = REC.rate / 16384, ed = []; let lo = Infinity, hi = -Infinity; for (const v of o) { if (v < lo) lo = v; if (v > hi) hi = v; } const mid = .5; for (let i = 1; i < o.length; i++) { const a = o[i - 1] - mid, b = o[i] - mid; if (a * b < 0) ed.push(i - 1 + a / (a - b)); }
+  const bursts = []; let c = null; for (const e of ed) { if (!c || e - c[c.length - 1] > 48 * R) { c = [e]; bursts.push(c); } else c.push(e); }
+  const kinds = {}; let off = 0, worst = 0, odd = []; for (const b of bursts) { const g = []; for (let i = 1; i < b.length; i++) { const q = (b[i] - b[i - 1]) / R; const r = Math.round(q); worst = Math.max(worst, Math.abs(q - r)); g.push(r); } const cnt = {}; for (const v of g) cnt[v] = (cnt[v] || 0) + 1; const key = JSON.stringify(cnt); kinds[key] = (kinds[key] || 0) + 1; }
+  return { stage: REC.kind, seconds: +(REC.n / REC.rate).toFixed(1), sounds: bursts.length, level: [+lo.toFixed(2), +hi.toFixed(2)], worstShiftInCycles: +worst.toFixed(3), kinds };
+};
+window.BOT2 = setInterval(() => { const s = live.state; if (!s) return; let far = 0, to = null; const K = { "ЛВ": "lu", "ЛН": "ld", "ПВ": "ru", "ПН": "rd" }; s.lcd.forEach((v, i) => { if (v > 127) { const m = /^лоток (..), яйцо (\d)$/.exec(SEGN[i]); if (m && +m[2] > far) { far = +m[2]; to = K[m[1]]; } } }); if (to && to !== window.BL) { live.press(window.BL, false); window.BL = to; live.press(to, true); } }, 15); window.BL = "lu";

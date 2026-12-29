@@ -1,0 +1,6 @@
+// сколько стоит такт по мере «обучения» схемы: игра Б, кнопки нажимаются наугад
+const fs=require("fs"),P="D:/kb1013vk1-2/live/"; global.window=global; require(P+"data/netlist.js"); const {Chip}=require(P+"chip.js");
+(async()=>{ const c=await Chip.create(window.CHIP,fs.readFileSync(process.argv[2]||P+"core.wasm")),x=c.x; c.power(); x.run(9000); const tap=(a,b,n=1500)=>{x.rows(a,b);x.run(n);x.rows(0,0);x.run(1500);}; tap(0,1);tap(0,2); let s=5; const rnd=n=>(s=s*1103515245+12345&0x7fffffff)%n;
+ let last={a:x.asked(),d:x.computed(),aw:x.awake?x.awake():0}; const T=+process.argv[3]||12;
+ for(let k=0;k<T;k++){ let cpu=0,n=0; const t0=process.hrtime.bigint(); for(let i=0;i<12;i++){ x.rows(1<<rnd(4),0); x.run(1200); x.rows(0,0); x.run(800); n+=2000; } const ms=Number(process.hrtime.bigint()-t0)/1e6; const a=x.asked(),d=x.computed(),aw=x.awake(); console.log(`такт ${x.cycles()}: ${(ms/n*1000).toFixed(1)} мкс на такт = ${Math.round(n/ms*1000/163.84)} % скорости, вопросов ${((a-last.a)/n).toFixed(0)}, новых ${((d-last.d)/n).toFixed(2)}, не спал ${(100*(aw-last.aw)/n).toFixed(0)} %, память ${(x.memory.buffer.byteLength/1e6).toFixed(0)} МБ`); last={a,d,aw}; if (c.x.asked===undefined) break; }
+})();
