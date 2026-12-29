@@ -94,6 +94,8 @@ The absence of discrepancies does not rule out errors. The inspection of 100 ran
 
 The factory program is not included in the repository. The program of the game "Nu, pogodi!" is [identical](docs/origin.md#родственные-микросхемы) (in Russian), byte for byte, to that of Nintendo's Mickey Mouse. The die under study carries a modified version of it, known from the game "Razvedchiki kosmosa" («Разведчики космоса», Space Explorers). The rights in the original program belong to Nintendo.
 
+The program of "Nu, pogodi!" had been extracted from the chip before the project began. In 2015 Igor Rychenkov recognised it from a photograph of an opened die and wrote an emulator of the game ([account of the work](https://sfrolov.livejournal.com/175067.html), in Russian). The checksums of the programs of "Nu, pogodi!" and "Razvedchiki kosmosa" are given in the [MAME source code](https://github.com/mamedev/mame/blob/master/src/mame/handheld/hh_sm510.cpp). More: [Earlier work](docs/origin.md#предшествующие-работы) (in Russian).
+
 The memory of the model holds a [program](program/) written for the project from scratch. It reproduces the functions of the factory game: two games, high scores, a clock and an alarm. A program read from one's own chip can be opened on the page of the model: the file stays in the browser and is not transmitted anywhere.
 
 The page offers three drawings of the display. The main one reproduces the display of the game "Elektronika IM-02"; the other two were created for the project. [Rights in the program, drawings and photographs](docs/rights.md) (in Russian).
